@@ -8,7 +8,9 @@ export function SiteLayout() {
   const { pathname } = useLocation();
   useSmoothScroll();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const lenis = (window as Window & { __lenis?: { scrollTo: (y: number, o?: { immediate?: boolean }) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
   }, [pathname]);
 
   return (

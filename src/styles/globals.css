@@ -115,3 +115,9 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* Industries hero: columns of the tilted wall drift endlessly. */
+@keyframes wall-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}

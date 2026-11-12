@@ -110,3 +110,9 @@ A running log of decisions and work. Newest entry at the top.
 - Third-party footage (The Headquarters, Amalga): get permission or replace before launch.
 - Push fix: podcast.mov (133MB) exceeded GitHub 100MB limit. Moved all unused originals from public/media/datacollection-videos to docs/reference/source-media/ (gitignored). public is now 23MB. User to redo the unpushed commit with git reset --soft origin/main.
 - Navbar logo h-7 to h-8; footer logo h-8 to h-12.
+
+## 12 Nov 2026 (evening): inner pages
+- Built pages for every nav item, each hub with its own hero (from the design canvas directions): AI & Data = Sensor HUD over full-bleed footage (crosshair follows cursor); GCC = Cinema film player with chapter scrubber; BPO = Reel statement with video pills that widen on scroll; Industries = Perspective tilted 3D wall; Company = Globe with office pins, arcs and local clocks; Case Studies = Index outlined word + filters; detail pages = Split hero with scan line and focus readout. Contact page with the enquiry form (not wired yet).
+- One template for all 13 service pages and 7 industry pages; copy in src/data/pages.ts from the copy doc. Company sub-routes (why, locations, careers) scroll to sections.
+- Shared: heroes/parts.tsx (BlurWords, HeroCtas, SectionHead), shared/ServiceIndex (rows with cursor-following clip preview), shared/PointsGrid. Pages lazy-loaded per route; Lenis resets to top on route change.
+- Legal pages (privacy, terms, cookies, accessibility) still show the placeholder.
