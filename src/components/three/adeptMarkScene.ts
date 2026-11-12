@@ -265,9 +265,9 @@ export function mountAdeptMark(canvas: HTMLCanvasElement, opts: AdeptMarkOptions
       camera.aspect = aspect;
       // Keep the mark about 40% of the screen height on wide screens and 45% of the width on phones.
       const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      camera.position.z = Math.max(2.1 / (0.36 * 2 * tanHalf), 1.6 / (0.45 * aspect * 2 * tanHalf));
+      camera.position.z = Math.max(2.1 / (0.34 * 2 * tanHalf), 1.6 / (0.45 * aspect * 2 * tanHalf));
       const visibleH = 2 * camera.position.z * tanHalf;
-      baseY = visibleH * (aspect < 1 ? 0.24 : 0.14);
+      baseY = visibleH * (aspect < 1 ? 0.22 : 0.2);
       camera.updateProjectionMatrix();
     }
   };
