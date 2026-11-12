@@ -7,6 +7,7 @@ import { CtaSection } from "@/components/sections/home/CtaSection";
 import { PILLAR_HREF, PILLAR_LABEL, SERVICES, servicesFor } from "@/data/pages";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import ComingSoonPage from "./ComingSoonPage";
+import { BpoPhoneSection } from "@/components/sections/home/BpoPhoneSection";
 
 /** One template for every service page; the copy comes from src/data/pages.ts. */
 export default function ServiceDetailPage() {
@@ -20,6 +21,10 @@ export default function ServiceDetailPage() {
 
   return (
     <>
+      {s.slug === "/bpo-managed-operations/customer-support" ? (
+        // The live chat / email / ticket demo is the hero for customer support.
+        <BpoPhoneSection asHero />
+      ) : (
       <SplitHero
         crumbs={[{ label: PILLAR_LABEL[s.pillar], href: PILLAR_HREF[s.pillar] }, { label: s.name }]}
         eyebrow={s.name}
@@ -29,6 +34,7 @@ export default function ServiceDetailPage() {
         media={s.media}
         tags={s.tags}
       />
+      )}
       {(s.intro.length > 1 || s.points) && (
         <section className="container pt-8 md:pt-16" aria-label="How it works">
           {s.intro.length > 1 && (

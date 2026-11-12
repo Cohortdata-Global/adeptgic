@@ -248,12 +248,13 @@ function Console({ s, shown, done }: { s: BpoScenario; shown: number; done: bool
 }
 
 /** BPO: a phone plays a real-feeling support conversation while the agent console beside it follows the procedure. */
-export function BpoPhoneSection() {
+export function BpoPhoneSection({ asHero = false }: { asHero?: boolean }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(0);
+  const Heading = asHero ? "h1" : "h2";
   const s = BPO_SCENARIOS[active];
   const done = shown >= s.messages.length;
 
@@ -281,15 +282,15 @@ export function BpoPhoneSection() {
   };
 
   return (
-    <section ref={ref} className="container pt-24 md:pt-40" aria-labelledby="bpo-title">
+    <section ref={ref} className={cn("container", asHero ? "pb-6 pt-32 md:pt-40" : "pt-24 md:pt-40")} aria-labelledby={asHero ? "page-title" : "bpo-title"}>
       <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-[12px] uppercase text-brand">BPO &amp; Managed Operations</span>
-          <h2 id="bpo-title" className="mt-4 text-[clamp(2.6rem,5.6vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.055em]">
+          <Heading id={asHero ? "page-title" : "bpo-title"} className="mt-4 text-[clamp(2.6rem,5.6vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.055em]">
             Support queues,
             <br />
             <span className="text-zinc-600">handled end to end.</span>
-          </h2>
+          </Heading>
         </div>
         <p className="max-w-[420px] leading-relaxed text-zinc-500">
           Trained teams run chat, email and ticket queues on documented procedures, with clear escalation paths back to you.

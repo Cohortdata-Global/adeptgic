@@ -116,3 +116,11 @@ A running log of decisions and work. Newest entry at the top.
 - One template for all 13 service pages and 7 industry pages; copy in src/data/pages.ts from the copy doc. Company sub-routes (why, locations, careers) scroll to sections.
 - Shared: heroes/parts.tsx (BlurWords, HeroCtas, SectionHead), shared/ServiceIndex (rows with cursor-following clip preview), shared/PointsGrid. Pages lazy-loaded per route; Lenis resets to top on route change.
 - Legal pages (privacy, terms, cookies, accessibility) still show the placeholder.
+
+## 13 Nov 2026: AI voice agents (BPO)
+- BPO hub hero is now VoiceAgentHero: language tabs (English, French, Spanish, German, Hindi); a phone plays a two-voice delivery call while the transcript follows the audio and a dashboard fills in order, new slot, instruction and SMS confirmation; summary and CRM/Sheets cards complete at the end. Runs silently until the visitor presses play.
+- VoiceLibrarySection ("Hear our voices"): 5 agents (Ava F, Priya F, Noah M, Arjun M, Leo M), each in 3–4 languages, with real waveforms; one audio element for the page. "Talk to an agent" card marked coming soon.
+- Audio: 23 MP3s (1.6 MB) in public/media/voice, made with Piper TTS on the device. Scripts: docs/reference/voice-script.json, generator scripts/voice-synth.py, licences docs/reference/voice-licences.txt.
+- LICENCES: Hindi voices (priyamvada, pratham: CC BY-NC-SA; rohan: IndicTTS) are non-commercial, so replace before launch (e.g. ElevenLabs). es_AR daniela, fr upmc and alba are share-alike or attribution licences; credit them or replace.
+- Customer support page hero is now the phone mockup (BpoPhoneSection asHero).
+- GitHub contributors: commits use cohortdata@MacBook-Pro-5.local (no git user.email), so GitHub cannot link them to an account.
