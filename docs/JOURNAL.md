@@ -87,3 +87,26 @@ A running log of decisions and work. Newest entry at the top.
 - Scroll feel: Lenis lerp 0.1 to 0.14 with autoRaf; all section chunks prefetched on idle; Deferred mounts 1600px ahead; Reveal faster (0.6s, 20px, triggers sooner); navbar blur xl to md. Judge speed with build + preview, not the dev server.
 - GCC stages: hover no longer pauses the cycle; clicking a stage opens it and holds it; scrolling away resumes the cycle.
 - GCC stages: a click now opens that stage and restarts its loading bar from zero, then the cycle continues (no pinning). Hover never pauses.
+
+## 12 Nov 2026 (afternoon): AI data focus
+- Manager direction: data annotation is a sub-service. Homepage now leads with AI training data (collection, egocentric, face, voice).
+- "Work you can see" moved to src/components/sections/data-annotation/WorkConsoleSection.tsx for the future annotation page.
+- Hero big tile is now the egocentric sink clip (public/media/ai-data/ego-sink.mp4); bento narrowed to 1180px.
+- New AiDataSection with 4 tabs: Face data (MediaPipe Face Landmarker live demo: podcast clip by default, Live camera on click; 478 landmarks, top 5 of 52 blendshapes), Voice data, Egocentric video (ego-fold), Task demonstrations (ego-kitchen). Copy in src/data/aiData.ts (draft).
+- Face model self-hosted at public/models/face_landmarker.task; WASM from jsDelivr pinned to @mediapipe/tasks-vision 0.10.21. MediaPipe code loads only when the demo appears.
+- Podcast clip cut to 6.5s (26.0–32.5s of podcast.mov, one unbroken shot) as public/media/ai-data/face-podcast.mp4. It shows Elon Musk: replace with consented footage before launch.
+- Originals in public/media/datacollection-videos (podcast.mov 35s at 2960px, ego1 4.3MB) are not used by the site; move them out of public/ before deploying to keep the build light.
+- AI data tabs now auto-advance (Face 11s, others 7s) with a progress bar on the active tab; click restarts that tab; the cycle holds while the live camera is on and resumes when it is off.
+- Live camera is now a highlighted call to action: rotating orange border, pulsing camera icon, "Try it on your face", plus a "Try it live" button on the video. When on: "Camera on" with a red dot and "Back to sample clip".
+- Client logo wall (ClientLogosSection) replaces the counters section: 14 logos cleaned (checkerboard and white backgrounds removed, trimmed) into public/media/clients, white on black; hovering raises a white panel, reveals the real colours and shows the name. List and per-logo sizes in src/data/clients.ts.
+- Voice data moved to the last AI data tab. Hero bento widened to 1300px.
+- Logo hover changed: cells stay black; the white logo crossfades to a colour version made for dark backgrounds (*-dark.png / telus-dark.svg: black/grey parts turned white, dark navy/green lifted). Short hover labels for long names.
+- Hero client row: replaced the text names and [Client] placeholders with 4 logos (TELUS Digital, Amazio, AIxBlock, Modern Signal) under "AI & data teams we work with", same white-to-colour hover. Shared LogoMark component (components/ui/logo-mark.tsx) used by the hero row and the logo wall.
+- Hero client logos now always in colour (transparent -dark versions), no hover.
+- Logo links: every logo opens its site in a new tab (hero 4 + wall 12). CSS Corp links to movate.com (rebrand). Syntel (acquired by Atos) and NextGen left unlinked pending confirmation.
+- AIxBlock logo on dark: X mark in their lime #E7FF00 (from aixblock.io CSS), wordmark white.
+- BPO clips: 4 cuts from "Inside Our Monterrey BPO Operations Center" (Amalga Group, YouTube Zfk11uKzCv4), 0:53–1:37, in public/media/bpo (floor, desks, room, typing); branded shots skipped. src/data/bpoClips.ts shuffles them per page load; hero tile, BPO section, offerings, nav panel and marquee each take a different one.
+- Vijayawada office card now plays the GCC rows clip (cabins clip shows a branded glass decal).
+- Third-party footage (The Headquarters, Amalga): get permission or replace before launch.
+- Push fix: podcast.mov (133MB) exceeded GitHub 100MB limit. Moved all unused originals from public/media/datacollection-videos to docs/reference/source-media/ (gitignored). public is now 23MB. User to redo the unpushed commit with git reset --soft origin/main.
+- Navbar logo h-7 to h-8; footer logo h-8 to h-12.

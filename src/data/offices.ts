@@ -36,8 +36,8 @@ export const OFFICES: Office[] = [
     address: ["203 MSR Legend, Penamaluru", "Vijayawada, Andhra Pradesh"],
     phone: "+91 91217 17999",
     timeZone: "Asia/Kolkata",
-    image: "/media/company/team-office.jpg",
-    video: "/media/company/team-office.mp4",
+    image: "/media/gcc/rows.jpg",
+    video: "/media/gcc/rows.mp4",
   },
   {
     id: "india-hyderabad",

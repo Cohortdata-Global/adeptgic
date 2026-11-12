@@ -10,9 +10,9 @@ const named = <K extends string>(load: () => Promise<Record<K, React.ComponentTy
   return lazy(() => load().then((m) => ({ default: m[name] })));
 };
 
-const CountersSection = named(() => import("@/components/sections/home/CountersSection"), "CountersSection");
+const ClientLogosSection = named(() => import("@/components/sections/home/ClientLogosSection"), "ClientLogosSection");
 const OfferingsAccordion = named(() => import("@/components/sections/home/OfferingsAccordion"), "OfferingsAccordion");
-const WorkConsoleSection = named(() => import("@/components/sections/home/WorkConsoleSection"), "WorkConsoleSection");
+const AiDataSection = named(() => import("@/components/sections/home/AiDataSection"), "AiDataSection");
 const GccBuilderSection = named(() => import("@/components/sections/home/GccBuilderSection"), "GccBuilderSection");
 const BpoPhoneSection = named(() => import("@/components/sections/home/BpoPhoneSection"), "BpoPhoneSection");
 const IndustriesTrack = named(() => import("@/components/sections/home/IndustriesTrack"), "IndustriesTrack");
@@ -32,9 +32,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ServicesMarquee />
-      <Deferred minHeight={H.counters}><CountersSection /></Deferred>
+      <Deferred minHeight={H.clients}><ClientLogosSection /></Deferred>
       <Deferred minHeight={H.offerings} id="offerings"><OfferingsAccordion /></Deferred>
-      <Deferred minHeight={H.console}><WorkConsoleSection /></Deferred>
+      <Deferred minHeight={H.aidata}><AiDataSection /></Deferred>
       <Deferred minHeight={H.gcc}><GccBuilderSection /></Deferred>
       <Deferred minHeight={H.bpo}><BpoPhoneSection /></Deferred>
       <Deferred minHeight={H.industries}><IndustriesTrack /></Deferred>
@@ -45,4 +45,4 @@ export default function HomePage() {
 }
 
 /** Space reserved for each section before it mounts (desktop heights, measured). */
-const H = { counters: 300, offerings: 1060, console: 1040, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 770 };
+const H = { clients: 380, offerings: 1060, aidata: 1000, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 770 };

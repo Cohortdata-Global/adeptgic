@@ -1,3 +1,4 @@
+import { bpoClip } from "./bpoClips";
 // Content for the homepage sections that are not covered by offerings, industries or offices.
 
 export type MarqueeItem = { text: string; outline?: boolean } | { video: string; poster: string } | { image: string } | { star: true };
@@ -19,7 +20,7 @@ export const MARQUEE_ROWS: MarqueeItem[][] = [
     { text: "Dedicated Teams" },
     { star: true },
     { text: "Customer Support", outline: true },
-    { video: "/media/company/bpo-floor.mp4", poster: "/media/company/bpo-floor.jpg" },
+    bpoClip("marquee"),
     { text: "Back Office" },
     { star: true },
   ],

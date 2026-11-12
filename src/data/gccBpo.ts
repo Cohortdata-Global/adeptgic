@@ -1,3 +1,4 @@
+import { bpoClip } from "./bpoClips";
 // Homepage GCC and BPO sections. Media paths live here so new clips can be swapped in one place.
 
 export const GCC_CITIES = ["Vijayawada", "Hyderabad"] as const;
@@ -61,7 +62,7 @@ export type BpoScenario = {
   escalation?: number;
 };
 
-export const BPO_MEDIA = { video: "/media/company/bpo-floor.mp4", poster: "/media/company/bpo-floor.jpg" };
+export const BPO_MEDIA = bpoClip("section");
 
 // Example conversations for the demo; not real customers.
 export const BPO_SCENARIOS: BpoScenario[] = [

@@ -6,8 +6,9 @@ import { BentoTile } from "./BentoTile";
 import { RubricCard } from "./RubricCard";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { ShimmerText } from "@/components/ui/shimmer-text";
-import { CLIENTS } from "@/data/industries";
+import { HERO_CLIENTS } from "@/data/clients";
 import { cn } from "@/lib/utils";
+import { bpoClip } from "@/data/bpoClips";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -142,7 +143,7 @@ export function HeroSection() {
         {/* glow comes in only after the headline has landed, then breathes */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-[260px] -z-10 mx-auto h-[260px] max-w-[1300px]"
+          className="pointer-events-none absolute inset-x-0 -top-[260px] -z-10 mx-auto h-[260px] max-w-[1260px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.05, duration: 1.6, ease: "easeOut" }}
@@ -160,17 +161,17 @@ export function HeroSection() {
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ delay: 1.05, duration: 1.2, ease: EASE }}
         />
-      <div className="container grid auto-rows-[200px] gap-3 md:grid-cols-12 md:auto-rows-[210px]">
+      <div className="container grid max-w-[1300px] auto-rows-[200px] gap-3 md:grid-cols-12 md:auto-rows-[200px]">
         <BentoTile index={0} className="row-span-2 md:col-span-7">
-          <LoopVideo src="/media/ai/lidar-split.mp4" poster="/media/ai/lidar-split.jpg" className="absolute inset-0" />
+          <LoopVideo src="/media/ai-data/ego-sink.mp4" poster="/media/ai-data/ego-sink.jpg" className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
           <div className="absolute left-5 top-5 flex gap-2">
             <Tag brand>AI &amp; Data</Tag>
-            <Tag>LiDAR + camera fusion</Tag>
+            <Tag>Egocentric video</Tag>
           </div>
           <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-            <h3 className="max-w-[420px] text-2xl font-medium leading-tight tracking-[-0.03em] md:text-[30px]">Data Annotation for ADAS and mobility</h3>
-            <Link to="/ai-data-services/data-annotation" className="flex shrink-0 items-center gap-1 rounded-lg bg-black/60 px-3 py-2 text-sm backdrop-blur hover:bg-black/80">
+            <h3 className="max-w-[420px] text-2xl font-medium leading-tight tracking-[-0.03em] md:text-[30px]">Training data for AI models</h3>
+            <Link to="/ai-data-services" className="flex shrink-0 items-center gap-1 rounded-lg bg-black/60 px-3 py-2 text-sm backdrop-blur hover:bg-black/80">
               Scope a pilot <ArrowUpRight className="size-3.5" />
             </Link>
           </div>
@@ -199,7 +200,7 @@ export function HeroSection() {
         </BentoTile>
 
         <BentoTile index={4} className="md:col-span-4">
-          <LoopVideo src="/media/company/bpo-floor.mp4" poster="/media/company/bpo-floor.jpg" className="absolute inset-0" />
+          <LoopVideo src={bpoClip("hero").video} poster={bpoClip("hero").poster} className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
           <div className="absolute bottom-4 left-4 flex flex-col items-start gap-2">
             <Tag>BPO</Tag>
@@ -221,15 +222,18 @@ export function HeroSection() {
       </div>
 
       {/* clients */}
-      <motion.div {...rise(1.7)} className="container mt-16 flex flex-wrap items-center justify-center gap-x-16 gap-y-4 text-[26px] font-semibold tracking-[-0.03em]">
-        {CLIENTS.map((c) => (
-          <span key={c} className="text-zinc-300">
-            {c}
-          </span>
-        ))}
-        <span className="text-zinc-700">[Client]</span>
-        <span className="text-zinc-700">[Client]</span>
-        <span className="text-zinc-700">[Client]</span>
+      <motion.div {...rise(1.7)} className="container mt-14 flex flex-col items-center gap-6">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">AI &amp; data teams we work with</span>
+        <ul className="flex flex-wrap items-center justify-center gap-x-14 gap-y-6 md:gap-x-20">
+          {HERO_CLIENTS.map((c) => (
+            <li key={c.name}>
+              {/* always in colour; the -dark file is the transparent version made to read on black */}
+              <a href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} website (opens in a new tab)`} className="block">
+                <img src={c.src.replace(/\.(png|svg)$/, "-dark.$1")} alt={c.name} style={{ height: c.h }} className="w-auto max-w-[220px] object-contain" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   );

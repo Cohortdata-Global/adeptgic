@@ -1,3 +1,4 @@
+import { bpoClip } from "./bpoClips";
 // "Our Offerings" on the homepage. Copy from the navigation and copy doc.
 
 export type Offering = {
@@ -43,8 +44,8 @@ export const OFFERINGS: Offering[] = [
     text: "Run customer support and business processes with trained teams, documented procedures, and clear escalation paths. Begin with chat, email, tickets, or a defined back-office queue.",
     services: ["Non-Voice Customer Support", "Finance & Accounting", "IT Service Desk", "E-commerce Operations"],
     cta: { label: "Explore BPO & Managed Operations", href: "/bpo-managed-operations" },
-    video: "/media/company/bpo-floor.mp4",
-    poster: "/media/company/bpo-floor.jpg",
+    video: bpoClip("offerings").video,
+    poster: bpoClip("offerings").poster,
   },
 ];
 

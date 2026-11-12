@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container">
         <div className="grid gap-12 border-t border-white/10 pt-14 md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col gap-5">
-            <img src="/media/brand/adeptgic-logo-white.png" alt="Adept GIC" className="h-8 w-fit" />
+            <img src="/media/brand/adeptgic-logo-white.png" alt="Adept GIC" className="h-12 w-fit" />
             <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
               AI and data services, GCC delivery, and managed operations.
             </p>

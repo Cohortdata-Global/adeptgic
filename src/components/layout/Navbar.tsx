@@ -87,7 +87,7 @@ export function Navbar() {
           {/* top row */}
           <div className="flex h-14 items-center justify-between gap-4 pl-5 pr-2 md:h-[60px]">
             <Link to="/" aria-label="Adept GIC home" className="shrink-0">
-              <img src="/media/brand/adeptgic-logo-white.png" alt="Adept GIC" className="h-7 w-auto" />
+              <img src="/media/brand/adeptgic-logo-white.png" alt="Adept GIC" className="h-8 w-auto" />
             </Link>
 
             <AnimatePresence initial={false} mode="popLayout">

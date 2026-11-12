@@ -1,3 +1,4 @@
+import { bpoClip } from "./bpoClips";
 // Header navigation, from "Adept_GIC_Website_Navigation_and_Copy.docx".
 
 export type NavLink = { label: string; href: string; description?: string };
@@ -61,8 +62,8 @@ export const NAV: NavGroup[] = [
     feature: {
       title: "Managed operations",
       text: "Trained teams, documented procedures, clear escalation.",
-      video: "/media/company/bpo-floor.mp4",
-      poster: "/media/company/bpo-floor.jpg",
+      video: bpoClip("nav").video,
+      poster: bpoClip("nav").poster,
     },
   },
   {
