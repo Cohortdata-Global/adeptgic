@@ -1,0 +1,80 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark-first brand theme. shadcn components read these tokens. */
+@layer base {
+  :root {
+    --background: 240 8% 3%;
+    --foreground: 240 5% 92%;
+    --card: 240 6% 6%;
+    --card-foreground: 240 5% 92%;
+    --primary: 27 100% 50%; /* #ff7500 */
+    --primary-foreground: 240 8% 3%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 240 5% 92%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 4% 58%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 240 5% 96%;
+    --border: 240 5% 14%;
+    --input: 240 5% 16%;
+    --ring: 27 100% 50%;
+    --radius: 0.75rem;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  ::selection {
+    background: #ff7500;
+    color: #060607;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* White → silver → graphite text, used on big headlines. */
+  .text-silver {
+    background: linear-gradient(180deg, #ffffff 8%, #d4d4d8 42%, #8b8b93 72%, #3f3f46 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-wordmark {
+    background: linear-gradient(180deg, #292524, #000 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
