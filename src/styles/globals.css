@@ -99,3 +99,19 @@
   from { background-position: 120% 0; }
   to { background-position: -20% 0; }
 }
+
+/* White to Adept orange, top to bottom. Used on the accent words of the hero headline. */
+.text-ember {
+  background: linear-gradient(180deg, #ffffff 15%, #ffc08a 55%, #ff7500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* White fading to silver, top to bottom. Second line of the hero headline. */
+.text-fade {
+  background: linear-gradient(180deg, #ffffff 10%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

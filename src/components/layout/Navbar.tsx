@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -50,7 +50,8 @@ export function Navbar() {
   const openPanel = (i: number) => {
     window.clearTimeout(closeTimer.current);
     if (!NAV[i].links.length) {
-      setPanel(null);
+      // Items without a dropdown close the panel after a beat, so sweeping across them does not flicker it shut and open.
+      closeTimer.current = window.setTimeout(() => setPanel(null), 220);
       return;
     }
     setDirection(panel === null ? 0 : i > panel ? 1 : -1);
@@ -69,10 +70,8 @@ export function Navbar() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-4">
       <LayoutGroup>
-        <motion.nav
-          layout
+        <nav
           aria-label="Main"
-          transition={SPRING}
           onMouseEnter={() => {
             window.clearTimeout(closeTimer.current);
             setInside(true);
@@ -80,13 +79,13 @@ export function Navbar() {
           onMouseLeave={scheduleClose}
           style={{ borderRadius: 26 }}
           className={cn(
-            "pointer-events-auto relative w-full overflow-hidden border border-white/10 bg-zinc-950/70 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl",
+            "pointer-events-auto relative w-full overflow-hidden border transition-[max-width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] border-white/10 bg-zinc-950/85 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md",
             expanded ? "max-w-[1180px]" : "max-w-[420px]",
             mobile && "max-w-none",
           )}
         >
           {/* top row */}
-          <motion.div layout="position" className="flex h-14 items-center justify-between gap-4 pl-5 pr-2 md:h-[60px]">
+          <div className="flex h-14 items-center justify-between gap-4 pl-5 pr-2 md:h-[60px]">
             <Link to="/" aria-label="Adept GIC home" className="shrink-0">
               <img src="/media/brand/adeptgic-logo-white.png" alt="Adept GIC" className="h-7 w-auto" />
             </Link>
@@ -170,42 +169,62 @@ export function Navbar() {
                 </AnimatePresence>
               </button>
             </div>
-          </motion.div>
+          </div>
 
           {/* desktop panel */}
-          <AnimatePresence initial={false}>
-            {panel !== null && (
-              <motion.div
-                key="panel"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
-                className="hidden overflow-hidden lg:block"
-              >
-                <div className="relative border-t border-white/[0.07]">
-                  <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-                    <Panel key={panel} group={NAV[panel]} direction={direction} />
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <DesktopPanel panel={panel} direction={direction} />
 
           {/* mobile menu */}
           <AnimatePresence initial={false}>{mobile && <MobilePanel onClose={() => setMobile(false)} />}</AnimatePresence>
 
           {/* scroll progress */}
           <motion.span aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-brand/80" />
-        </motion.nav>
+        </nav>
       </LayoutGroup>
     </header>
   );
 }
 
-function Panel({ group, direction }: { group: NavGroup; direction: number }) {
+/** Panel area under the top row. Its height follows the measured content, so switching groups glides instead of snapping. */
+function DesktopPanel({ panel, direction }: { panel: number | null; direction: number }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  const open = panel !== null;
+  // Keep the last group on screen while the panel closes, so it folds away instead of emptying first.
+  const last = useRef<number | null>(null);
+  if (panel !== null) last.current = panel;
+  const shown = panel ?? last.current;
+
+  useLayoutEffect(() => {
+    const el = innerRef.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));
+    ro.observe(el);
+    setHeight(el.offsetHeight);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <motion.div
+      initial={false}
+      animate={{ height: open ? height : 0, opacity: open ? 1 : 0 }}
+      transition={{ height: { duration: 0.45, ease: EASE }, opacity: { duration: open ? 0.25 : 0.2 } }}
+      className="hidden overflow-hidden lg:block"
+      aria-hidden={!open}
+    >
+      <div ref={innerRef} className="relative border-t border-white/[0.07]">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+          {shown !== null && <Panel key={shown} group={NAV[shown]} direction={direction} />}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
+const Panel = forwardRef<HTMLDivElement, { group: NavGroup; direction: number }>(function Panel({ group, direction }, ref) {
+  return (
+    <motion.div
+      ref={ref}
       custom={direction}
       initial={{ opacity: 0, x: direction * 40 }}
       animate={{ opacity: 1, x: 0 }}
@@ -258,7 +277,7 @@ function Panel({ group, direction }: { group: NavGroup; direction: number }) {
       )}
     </motion.div>
   );
-}
+});
 
 function MobilePanel({ onClose }: { onClose: () => void }) {
   const [open, setOpen] = useState<string | null>(null);

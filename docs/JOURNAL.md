@@ -69,3 +69,21 @@ A running log of decisions and work. Newest entry at the top.
 - Which homepage direction (or mix) to build.
 - Permission to show TELUS Digital and iMerit logos publicly.
 - Brand: keep the existing Adept orange/blue logo or refresh it.
+
+## 12 Nov 2026
+- Hero bento: the static rubric tile is now `RubricCard.tsx`. It cycles through 4 reviewed items every ~4s: the prompt types in, the bars slide and change colour, the scores count up, and the verdict chip swaps. Hover pauses it; click jumps to the next item.
+- Hero timing: the headline now lands first (0.1–1.1s); the orange glow and horizon line come in at 1.05s, and the bento tiles start at 1.15s. Glow toned down (0.5→0.3 alpha, shorter).
+- New `OfferingsLensSection` below the offices: a round video lens that opens as you scroll and changes with the active pillar (point-cloud clip, team, BPO floor). The list auto-advances every 6s with an orange progress line; hover/click selects a pillar.
+- Navbar dropdown glitch fixed: removed framer `layout` from the island (it scaled the panel contents), the panel height now follows measured content, Panel uses forwardRef so popLayout can lift the outgoing group out of flow, and hovering Case Studies closes the panel after 220ms instead of instantly.
+- Replaced "What one labelled frame holds" (moved to home/old/) with `GccBuilderSection`: 4 stages auto-advance; an illustrative floor plan of 10 desk pods fills by stage; city toggle Vijayawada/Hyderabad; functions and governance lists update.
+- New `BpoPhoneSection` below it: a phone plays example chat / email / IT ticket conversations while an agent console ticks procedure steps, status, escalation path and QA. Copy and media are in `src/data/gccBpo.ts`.
+- The YouTube clips the user sent (The Headquarters Orbit, BuzzWorks HITEC City) are third-party promos and YouTube blocked the download; `scripts/cut-clips.sh` is ready for when licensed files are in hand.
+- GCC clips: cut from "The Headquarters Orbit" YouTube tour (XJnUZL4CnzY) into public/media/gcc/ (tower 4s, floor 10s, cabins 10s, rows 8s; branded shots and the café skipped). Used as per-stage backgrounds in GccBuilderSection, the hero GCC tile, and GCC in both offerings sections. Second video (BuzzWorks) not downloaded. Third-party footage: get permission before launch.
+- GCC Define stage now shows only the tower clip at full strength with a short caption; other stages keep the floor plan.
+- BPO heading moved above the card, same layout as the GCC heading.
+- Speed: sections below the marquee are code-split and mount only near the viewport (`Deferred`, with content-visibility:auto); `LoopVideo` attaches src/poster only within ~600px and pauses when off screen or the tab is hidden; removed CSS blur on the playing BPO video and backdrop blurs over the GCC/BPO videos. First load is now 1 JS file (119 KB gz, was 131) and 8 media requests (was every poster on the page, 28).
+- GCC Define clip remade: only the single tower shot (4.97–8.13s in the source; the old cut caught the logo shot and the next shot), slowed to half speed with frame interpolation and played forward then back, giving an ~12s seamless loop (550 KB). Define now stays 9s (others 5s), with a slow zoom that lasts the whole stage.
+- Removed the offerings lens section from the homepage (file kept in home/old/).
+- Scroll feel: Lenis lerp 0.1 to 0.14 with autoRaf; all section chunks prefetched on idle; Deferred mounts 1600px ahead; Reveal faster (0.6s, 20px, triggers sooner); navbar blur xl to md. Judge speed with build + preview, not the dev server.
+- GCC stages: hover no longer pauses the cycle; clicking a stage opens it and holds it; scrolling away resumes the cycle.
+- GCC stages: a click now opens that stage and restarts its loading bar from zero, then the cycle continues (no pinning). Hover never pauses.

@@ -5,16 +5,8 @@ import Lenis from "lenis";
 export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const lenis = new Lenis({ lerp: 0.1 });
-    let raf = 0;
-    const loop = (t: number) => {
-      lenis.raf(t);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
-    };
+    // lerp 0.14 follows the wheel more closely than 0.1, so scrolling feels smooth without lagging behind.
+    const lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1, touchMultiplier: 1.4, autoRaf: true });
+    return () => lenis.destroy();
   }, []);
 }

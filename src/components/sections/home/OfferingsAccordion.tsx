@@ -23,7 +23,7 @@ export function OfferingsAccordion() {
   }, [active, paused, inView, reduced]);
 
   return (
-    <section ref={ref} id="offerings" className="scroll-mt-24 px-4 py-24 md:px-10 md:py-36" aria-labelledby="offerings-title">
+    <section ref={ref} className="px-4 py-24 md:px-10 md:py-36" aria-labelledby="offerings-title">
       <div className="mx-auto mb-8 flex max-w-[1360px] items-end justify-between gap-6 md:mb-10 md:px-10">
         <h2 id="offerings-title" className="text-[clamp(2.75rem,6vw,4.75rem)] font-medium leading-[0.95] tracking-[-0.055em]">
           Our <span className="font-mono font-normal tracking-[-0.07em] text-brand">offerings.</span>

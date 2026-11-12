@@ -32,8 +32,8 @@ export const OFFERINGS: Offering[] = [
     text: "Define what the centre will own, build the team, and establish governance and reporting as operations scale.",
     services: ["GCC Setup & Operations", "Dedicated Offshore Teams", "Technology & Managed Delivery"],
     cta: { label: "Explore GCC Services", href: "/gcc-services" },
-    video: "/media/company/team-office.mp4",
-    poster: "/media/company/open-office.jpg",
+    video: "/media/gcc/floor.mp4",
+    poster: "/media/gcc/floor.jpg",
   },
   {
     id: "bpo",

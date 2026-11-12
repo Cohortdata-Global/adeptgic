@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { INDUSTRIES, CLIENTS } from "@/data/industries";
+import { INDUSTRIES } from "@/data/industries";
 import { Marquee } from "@/components/motion/Marquee";
 import { Button } from "@/components/ui/button";
 
-/** Industries: an endless card track that pauses on hover, then client names. */
+/** Industries: an endless card track that pauses on hover. */
 export function IndustriesTrack() {
   return (
     <section className="pt-24 md:pt-40" aria-labelledby="industries-title">
@@ -41,16 +41,6 @@ export function IndustriesTrack() {
         ))}
       </Marquee>
 
-      <div className="container mt-12 flex flex-wrap items-center gap-x-16 gap-y-4">
-        <span className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-600">Data partner to</span>
-        {CLIENTS.map((c) => (
-          <span key={c} className="text-[30px] font-semibold tracking-[-0.03em]">
-            {c}
-          </span>
-        ))}
-        <span className="text-[30px] font-semibold tracking-[-0.03em] text-zinc-800">[Client]</span>
-        <span className="text-[30px] font-semibold tracking-[-0.03em] text-zinc-800">[Client]</span>
-      </div>
     </section>
   );
 }
