@@ -72,16 +72,16 @@ function VoiceCard({ p, index }: { p: Persona; index: number }) {
   );
 }
 
-/** "Hear our voices": the agents, each in three or four languages. */
+/** "Hear our voices": four agents, each in three languages. */
 export function VoiceLibrarySection() {
   return (
     <section id="voices" className="container scroll-mt-28 pt-20 md:pt-28" aria-labelledby="voices-title">
-      <SectionHead id="voices-title" eyebrow="Hear our voices" lines={["Five agents,", "five languages."]} side="Each agent speaks three or four of English, French, Spanish, German and Hindi. Pick a language on a card and press play." />
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <SectionHead id="voices-title" eyebrow="Hear our voices" lines={["Four agents,", "five languages."]} side="Each agent speaks three of English, French, Spanish, German and Hindi, with American English throughout. Pick a language on a card and press play." />
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {PERSONAS.map((p, i) => (
           <VoiceCard key={p.id} p={p} index={i} />
         ))}
-        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-dashed border-white/12 p-6">
+        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-dashed border-white/12 p-6 md:col-span-2 md:flex-row md:items-center xl:col-span-4">
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-zinc-500">Coming soon</span>
           <div>
             <h3 className="text-[19px] font-medium tracking-[-0.02em]">Talk to an agent yourself</h3>

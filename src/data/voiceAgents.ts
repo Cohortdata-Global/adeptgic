@@ -1,5 +1,5 @@
-// AI voice agents on the BPO page. Audio is generated with open-source Piper TTS voices
-// (see docs/JOURNAL.md for each voice's licence); the timings and waveforms come from voiceManifest.json.
+// AI voice agents on the BPO page. Audio is generated with Kokoro (Apache-2.0; American English, French, Spanish, Hindi)
+// and Piper (German, and the male French voice), over a faint call-centre ambience. Timings and waveforms: voiceManifest.json.
 import manifest from "./voiceManifest.json";
 
 export type Lang = "en" | "hi" | "fr" | "es" | "de";
@@ -22,12 +22,12 @@ export const CALLS = manifest.calls as Record<Lang, Call>;
 export const CALL_FIELDS: { label: string; value: Record<Lang, string>; after: number }[] = [
   { label: "Order", value: { en: "#48219 · parcel", hi: "#48219 · पार्सल", fr: "#48219 · colis", es: "#48219 · paquete", de: "#48219 · Paket" }, after: 0 },
   { label: "New delivery slot", value: { en: "Tomorrow, 10–12", hi: "कल, 10–12", fr: "Demain, 10h–12h", es: "Mañana, 10–12", de: "Morgen, 10–12 Uhr" }, after: 1 },
-  { label: "Instruction", value: { en: "Leave with neighbour", hi: "पड़ोसी को दें", fr: "Laisser au voisin", es: "Dejar con el vecino", de: "Beim Nachbarn abgeben" }, after: 2 },
+  { label: "Instruction", value: { en: "Leave with neighbor", hi: "पड़ोसी को दें", fr: "Laisser au voisin", es: "Dejar con el vecino", de: "Beim Nachbarn abgeben" }, after: 2 },
   { label: "Confirmation", value: { en: "SMS sent", hi: "SMS भेजा गया", fr: "SMS envoyé", es: "SMS enviado", de: "SMS gesendet" }, after: 3 },
 ];
 
 export type Persona = {
-  id: "ava" | "priya" | "noah" | "arjun" | "leo";
+  id: "ava" | "priya" | "noah" | "arjun";
   name: string;
   gender: "Female" | "Male";
   voice: string;
@@ -44,5 +44,4 @@ export const PERSONAS: Persona[] = [
   { id: "noah", name: "Noah", gender: "Male", voice: "V-02", sector: "Insurance", task: "Follows up a quote request and qualifies the lead", direction: "Outbound", clips: P.noah },
   { id: "priya", name: "Priya", gender: "Female", voice: "V-03", sector: "E-commerce", task: "Confirms a cash-on-delivery order and address", direction: "Outbound", clips: P.priya },
   { id: "arjun", name: "Arjun", gender: "Male", voice: "V-04", sector: "IT service desk", task: "Tells a user their repair is ready and books pickup", direction: "Outbound", clips: P.arjun },
-  { id: "leo", name: "Leo", gender: "Male", voice: "V-05", sector: "Restaurants", task: "Confirms a table booking", direction: "Outbound", clips: P.leo },
 ];
