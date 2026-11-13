@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import HomePage from "@/pages/HomePage";
-import { SERVICES } from "@/data/pages";
+import { CUSTOM_PAGES, SERVICES } from "@/data/pages";
 import { INDUSTRIES } from "@/data/industries";
 
 // Every inner page is its own chunk, loaded when it is first visited.
@@ -15,6 +15,11 @@ const ServiceDetailPage = lazy(() => import("@/pages/ServiceDetailPage"));
 const CaseStudiesPage = lazy(() => import("@/pages/CaseStudiesPage"));
 const CompanyPage = lazy(() => import("@/pages/CompanyPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const FinanceAccountingPage = lazy(() => import("@/pages/FinanceAccountingPage"));
+const HrServicesPage = lazy(() => import("@/pages/HrServicesPage"));
+const IpaPage = lazy(() => import("@/pages/IpaPage"));
+const CxmPage = lazy(() => import("@/pages/CxmPage"));
+const ItHelpDeskPage = lazy(() => import("@/pages/ItHelpDeskPage"));
 const ComingSoonPage = lazy(() => import("@/pages/ComingSoonPage"));
 
 export default function App() {
@@ -27,11 +32,17 @@ export default function App() {
             <Route path="ai-data-services" element={<AiDataPage />} />
             <Route path="gcc-services" element={<GccPage />} />
             <Route path="bpo-managed-operations" element={<BpoPage />} />
-            {SERVICES.map((s) => (
+            <Route path="ai-data-services/process-automation" element={<IpaPage />} />
+            <Route path="bpo-managed-operations/finance-accounting" element={<FinanceAccountingPage />} />
+            <Route path="bpo-managed-operations/hr-services" element={<HrServicesPage />} />
+            <Route path="bpo-managed-operations/customer-experience" element={<CxmPage />} />
+            <Route path="bpo-managed-operations/it-service-desk" element={<Navigate to="/industries/it-help-desk" replace />} />
+            <Route path="industries/it-help-desk" element={<ItHelpDeskPage />} />
+            {SERVICES.filter((s) => !CUSTOM_PAGES.has(s.slug)).map((s) => (
               <Route key={s.slug} path={s.slug.slice(1)} element={<ServiceDetailPage />} />
             ))}
             <Route path="industries" element={<IndustriesPage />} />
-            {INDUSTRIES.map((i) => (
+            {INDUSTRIES.filter((i) => !CUSTOM_PAGES.has(i.href)).map((i) => (
               <Route key={i.href} path={i.href.slice(1)} element={<IndustryDetailPage />} />
             ))}
             <Route path="case-studies" element={<CaseStudiesPage />} />

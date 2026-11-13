@@ -5,6 +5,8 @@ import { ClientLogosSection } from "@/components/sections/home/ClientLogosSectio
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { INDUSTRIES } from "@/data/industries";
 import { INDUSTRIES_HUB, INDUSTRY_DETAIL } from "@/data/pages";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { HUB_EXTRAS } from "@/data/pageExtras";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 // Tiles for the tilted wall: industry photos mixed with live clips.
@@ -24,9 +26,10 @@ export default function IndustriesPage() {
     <>
       <PerspectiveHero eyebrow={INDUSTRIES_HUB.eyebrow} title={INDUSTRIES_HUB.title} text={INDUSTRIES_HUB.text} tiles={TILES} />
       <section id="industry-list" className="container scroll-mt-28 pt-20 md:pt-28" aria-labelledby="ind-list">
-        <SectionHead id="ind-list" eyebrow="Seven industries" lines={["Find the work", "closest to yours."]} side="Each page connects the problems teams in that industry bring us to the services that address them." />
+        <SectionHead id="ind-list" eyebrow={`${INDUSTRIES.length} industries`} lines={["Find the work", "closest to yours."]} side="Each page connects the problems teams in that industry bring us to the services that address them." />
         <ServiceIndex items={items} />
       </section>
+      <PageExtras x={HUB_EXTRAS.industries} id="ind-hub" />
       <ClientLogosSection />
       <CtaSection />
     </>

@@ -125,3 +125,42 @@ A running log of decisions and work. Newest entry at the top.
 - Customer support page hero is now the phone mockup (BpoPhoneSection asHero).
 - GitHub contributors: commits use cohortdata@MacBook-Pro-5.local (no git user.email), so GitHub cannot link them to an account.
 - Voices remade for realism: Kokoro-82M (Apache-2.0) for American English (af_heart, af_bella, am_michael, am_fenrir), French female (ff_siwis), Spanish (ef_dora, em_alex) and Hindi (hf_alpha, hm_omega); Piper for German (kerstin, thorsten-high, both CC0) and French male (upmc pierre, CC BY-SA). Four agents x 3 languages, no voice reused. Each clip sits over a faint call-centre ambience (muffled distant voices + pink room tone, about 27 dB under speech). Generator: scripts/voice-synth.py (python3 voice-synth.py ambience|personas|calls), script in docs/reference/voice-script.json.
+
+## 13 Nov 2026 (later): 2027 service pages
+- Copy from ADEPT_2027_Services.docx lives in `src/data/services2027.ts`. The doc's internal notes (priorities, phases, partnership checks) are left out.
+- New pages, each with a live demo hero (`heroes/live/`):
+  - Finance & Accounting (`/bpo-managed-operations/finance-accounting`): invoice extraction and checks.
+  - HR Global Services (`/bpo-managed-operations/hr-services`): candidate matching.
+  - IPA (`/ai-data-services/process-automation`): document pipeline with a human-review branch.
+  - Customer Experience / CXM (`/bpo-managed-operations/customer-experience`): omnichannel inbox with intent, sentiment and a suggested reply.
+  - IT Help Desk (`/industries/it-help-desk`): tickets climbing L0–L3.
+- New shared sections in `sections/service/`: TransformExplorer (traditional → AI table per area), SpotlightGrid, PlatformMarquee, RowList/NoteBand, ChipCloud and TierLadder.
+- Routing: `/bpo-managed-operations/it-service-desk` redirects to `/industries/it-help-desk`. `CUSTOM_PAGES` in `data/pages.ts` keeps these slugs off the generic detail pages.
+- Nav: BPO gains CXM and HR Global Services; Industries gains IT Help Desk & Tech Support.
+
+## 13 Nov 2026 (night): media sections on the service pages
+- Each 2027 service page gains 3–4 sections. There are three new section types in `sections/service/`:
+  - ClipMosaic (+ MosaicSection): a bento of looping clips and photos with captions.
+  - MediaStory: a split section with a clip or photo, a headline and numbered points.
+  - ProcessRail: steps scroll while the matching photo stays pinned.
+- Content lives in `src/data/servicesStories.ts`:
+  - F&A: team mosaic, "Who we work with", "How we start".
+  - HR: recruitment mosaic, "Where AI fits", HRIS operations.
+  - IPA: "What we combine", "Inside an automation", "How a pilot runs".
+  - CXM: omnichannel story, people mosaic, "Life of an interaction".
+  - IT: delivery model, "Beyond the help desk", onboarding steps, ITSM tools by company type.
+- Media in `public/media/services/`: 15 Pexels clips (8s, 720p, silent) and 20 Unsplash photos, credited in CREDITS.md. Originals are in `docs/reference/` (gitignored).
+
+## 13 Nov 2026 (late): media sections on every page
+- `src/data/pageExtras.ts` holds SERVICE_EXTRAS, INDUSTRY_EXTRAS and HUB_EXTRAS. `sections/service/PageExtras.tsx` renders them in a fixed order: story, mosaic, chips, steps, tools.
+- All 10 template service pages get a story, a mosaic or chips, and steps. AI pages use the doc's AI/ML Data Operations section (lifecycle A–F and tools); data annotation and AI data ops also show the tools strip.
+- All 7 industry pages get a story and a "where we help" mosaic linking to the matching services.
+- Hubs:
+  - AI: lifecycle steps and tools.
+  - GCC: mosaic of what centres run.
+  - BPO: mosaic linking CXM, HR, F&A and the IT help desk.
+  - Industries: "How we work across industries" story.
+  - Company: "How we work" mosaic.
+- ClipMosaic tiles take an optional `href`.
+- 17 more Pexels clips and 11 Unsplash photos are in `public/media/services` (credits updated). That folder is about 21 MB.
+- Not yet extended: case studies and contact.

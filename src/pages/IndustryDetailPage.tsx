@@ -6,6 +6,8 @@ import { ServiceIndex } from "@/components/sections/shared/ServiceIndex";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { INDUSTRIES } from "@/data/industries";
 import { INDUSTRY_DETAIL, SERVICES } from "@/data/pages";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { INDUSTRY_EXTRAS } from "@/data/pageExtras";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import ComingSoonPage from "./ComingSoonPage";
 
@@ -51,6 +53,7 @@ export default function IndustryDetailPage() {
           ))}
         </ul>
       </section>
+      {INDUSTRY_EXTRAS[ind.href] && <PageExtras x={INDUSTRY_EXTRAS[ind.href]} id="ind" />}
       <section className="container pt-24 md:pt-32" aria-labelledby="ind-services">
         <SectionHead id="ind-services" eyebrow="Services that fit" lines={["Where to start", `in ${ind.name.split(" & ")[0].toLowerCase()}.`]} />
         <ServiceIndex items={services} />

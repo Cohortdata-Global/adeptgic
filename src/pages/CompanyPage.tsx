@@ -7,6 +7,8 @@ import { SectionHead } from "@/components/sections/heroes/parts";
 import { PointsGrid } from "@/components/sections/shared/PointsGrid";
 import { OfficesSection } from "@/components/sections/home/OfficesSection";
 import { ClientLogosSection } from "@/components/sections/home/ClientLogosSection";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { HUB_EXTRAS } from "@/data/pageExtras";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { COMPANY } from "@/data/pages";
@@ -59,6 +61,7 @@ export default function CompanyPage({ anchor }: { anchor?: "why" | "locations" |
         <SectionHead id="why-title" eyebrow="Why Adept GIC" lines={["How we work", "with every client."]} side={COMPANY.why} />
         <PointsGrid points={WHY} />
       </section>
+      <PageExtras x={HUB_EXTRAS.company} id="co-hub" />
 
       <div id="locations" className="scroll-mt-20">
         <OfficesSection />

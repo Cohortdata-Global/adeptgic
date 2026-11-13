@@ -6,6 +6,8 @@ import { AiDataSection } from "@/components/sections/home/AiDataSection";
 import { ClientLogosSection } from "@/components/sections/home/ClientLogosSection";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { AI_HUB, servicesFor } from "@/data/pages";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { HUB_EXTRAS } from "@/data/pageExtras";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 const CLASSES = [
@@ -39,6 +41,7 @@ export default function AiDataPage() {
         <SectionHead id="ai-ops" eyebrow="AI Data Operations" lines={["A repeatable operation", "for every batch."]} side="We define the data requirements, prepare instructions for reviewers, and agree on the checks each batch must pass." />
         <PointsGrid points={AI_HUB.operations} />
       </section>
+      <PageExtras x={HUB_EXTRAS.ai} id="ai-hub" />
       <ClientLogosSection />
       <CtaSection />
     </>

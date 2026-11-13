@@ -5,6 +5,8 @@ import { ServiceIndex } from "@/components/sections/shared/ServiceIndex";
 import { PointsGrid } from "@/components/sections/shared/PointsGrid";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { PILLAR_HREF, PILLAR_LABEL, SERVICES, servicesFor } from "@/data/pages";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { SERVICE_EXTRAS } from "@/data/pageExtras";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import ComingSoonPage from "./ComingSoonPage";
 import { BpoPhoneSection } from "@/components/sections/home/BpoPhoneSection";
@@ -45,6 +47,7 @@ export default function ServiceDetailPage() {
           {s.points && <PointsGrid points={s.points} />}
         </section>
       )}
+      {SERVICE_EXTRAS[s.slug] && <PageExtras x={SERVICE_EXTRAS[s.slug]} id="svc" />}
       {others.length > 0 && (
         <section className="container pt-24 md:pt-36" aria-labelledby="more-services">
           <SectionHead id="more-services" eyebrow={PILLAR_LABEL[s.pillar]} lines={["More from", "this practice."]} />

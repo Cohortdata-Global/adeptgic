@@ -118,7 +118,7 @@ export const SERVICES: ServiceDetail[] = [
     slug: "/ai-data-services/process-automation",
     pillar: "ai",
     name: "Intelligent Process Automation",
-    title: "Automate routine work and keep exceptions with the right people",
+    title: "Automate the repetitive work, keep people on the exceptions",
     intro: [
       "Start with a process that generates repeatable work, such as invoice intake, document classification, or email and ticket routing. We map the existing workflow, define where automation can assist, and agree on the decisions that require human review.",
       "For the pilot, agree on a baseline for turnaround, manual effort, and exception rates. Use the results to decide what to automate next and what should remain under human review.",
@@ -203,8 +203,8 @@ export const SERVICES: ServiceDetail[] = [
   {
     slug: "/bpo-managed-operations/finance-accounting",
     pillar: "bpo",
-    name: "Finance & Accounting Operations",
-    title: "Run invoice, payment support, and reconciliation workflows",
+    name: "Finance & Accounting BPO",
+    title: "Finance operations, run by people and accelerated by AI",
     intro: [
       "Start with a defined workflow such as invoice intake, accounts payable or receivable support, or reconciliation. We document checks, prepare items for review, and route exceptions to the right owners.",
       "Your finance team retains approval authority for payments and adjustments.",
@@ -215,13 +215,13 @@ export const SERVICES: ServiceDetail[] = [
     ],
     cta: "Discuss a Finance Operations Workflow",
     media: bpoClip("offerings"),
-    tags: ["Invoices", "AP / AR", "Reconciliation", "Exceptions"],
+    tags: ["AP / AR", "Record-to-report", "Close", "FP&A"],
   },
   {
-    slug: "/bpo-managed-operations/it-service-desk",
+    slug: "/industries/it-help-desk",
     pillar: "bpo",
-    name: "IT Service Desk & Application Support",
-    title: "Route issues quickly and give support queues clear ownership",
+    name: "IT Help Desk & Technical Support",
+    title: "Responsive IT support, delivered by people and AI together",
     intro: [
       "We help manage first-line ticket intake, classification, and follow-up using your knowledge base and escalation rules. Define which incidents the team can resolve, who owns higher-severity issues, and what users should hear while work is in progress.",
     ],
@@ -231,7 +231,27 @@ export const SERVICES: ServiceDetail[] = [
     ],
     cta: "Discuss Service Desk Coverage",
     media: bpoClip("section"),
-    tags: ["L1 / L2", "Triage", "Access requests", "Escalation"],
+    tags: ["L0–L3", "Microsoft 365", "Access & MFA", "24/7 option"],
+  },
+  {
+    slug: "/bpo-managed-operations/hr-services",
+    pillar: "bpo",
+    name: "HR Global Services",
+    title: "Recruitment, HR operations and payroll support, with AI built in",
+    intro: ["Talent acquisition, HR administration, payroll and benefits support, and HR technology, with AI for sourcing, screening and routing."],
+    cta: "Discuss HR Support",
+    media: { poster: "/media/company/team-office.jpg", video: "/media/company/team-office.mp4" },
+    tags: ["RPO", "HR helpdesk", "Payroll", "HRIS"],
+  },
+  {
+    slug: "/bpo-managed-operations/customer-experience",
+    pillar: "bpo",
+    name: "AI-enabled Customer Experience (CXM)",
+    title: "Customer experience, from the first ticket to the renewal call",
+    intro: ["Omnichannel support and CX programmes, with AI that classifies, summarises, assists agents and checks quality."],
+    cta: "Discuss a CX Programme",
+    media: { poster: "/media/company/callcenter-group.jpg" },
+    tags: ["Omnichannel", "Retention", "Agent assist", "Auto QA"],
   },
   {
     slug: "/bpo-managed-operations/ecommerce",
@@ -247,6 +267,15 @@ export const SERVICES: ServiceDetail[] = [
   },
 ];
 
+/** Services with their own purpose-built page (not the generic ServiceDetailPage). */
+export const CUSTOM_PAGES = new Set([
+  "/ai-data-services/process-automation",
+  "/bpo-managed-operations/finance-accounting",
+  "/bpo-managed-operations/hr-services",
+  "/bpo-managed-operations/customer-experience",
+  "/industries/it-help-desk",
+]);
+
 export const servicesFor = (p: ServiceDetail["pillar"]) => SERVICES.filter((s) => s.pillar === p);
 
 /* ----------------------------------------------------------- industries */
@@ -260,12 +289,12 @@ export const INDUSTRIES_HUB = {
 /** Per-industry focus areas (from the copy doc) and the services they link to. */
 export const INDUSTRY_DETAIL: Record<string, { focus: string[]; services: string[] }> = {
   "/industries/financial-services": { focus: ["Document intake and routing", "Reconciliation support", "Dedicated technology teams"], services: ["/ai-data-services/process-automation", "/bpo-managed-operations/finance-accounting", "/gcc-services/dedicated-teams"] },
-  "/industries/healthcare": { focus: ["Governed document workflows", "Domain-specific dataset preparation", "Application support"], services: ["/ai-data-services/process-automation", "/ai-data-services/ai-data-operations", "/bpo-managed-operations/it-service-desk"] },
+  "/industries/healthcare": { focus: ["Governed document workflows", "Domain-specific dataset preparation", "Application support"], services: ["/ai-data-services/process-automation", "/ai-data-services/ai-data-operations", "/industries/it-help-desk"] },
   "/industries/technology": { focus: ["Model evaluation", "Data labelling", "Written customer support", "Engineering capacity"], services: ["/ai-data-services/model-evaluation", "/ai-data-services/data-annotation", "/bpo-managed-operations/customer-support", "/gcc-services/managed-delivery"] },
   "/industries/retail": { focus: ["Catalogue quality", "Order exceptions", "Returns support", "Product data preparation"], services: ["/bpo-managed-operations/ecommerce", "/bpo-managed-operations/customer-support", "/ai-data-services/data-annotation"] },
   "/industries/mobility": { focus: ["ADAS and sensor annotation", "Fleet and customer support workflows", "Engineering delivery"], services: ["/ai-data-services/data-annotation", "/bpo-managed-operations/customer-support", "/gcc-services/managed-delivery"] },
-  "/industries/public-sector": { focus: ["Document intake", "Application support", "Service request triage within agreed access requirements"], services: ["/ai-data-services/process-automation", "/bpo-managed-operations/it-service-desk", "/gcc-services/dedicated-teams"] },
-  "/industries/energy": { focus: ["Technical support", "Data quality workflows", "Reconciliation support"], services: ["/bpo-managed-operations/it-service-desk", "/ai-data-services/ai-data-operations", "/bpo-managed-operations/finance-accounting"] },
+  "/industries/public-sector": { focus: ["Document intake", "Application support", "Service request triage within agreed access requirements"], services: ["/ai-data-services/process-automation", "/industries/it-help-desk", "/gcc-services/dedicated-teams"] },
+  "/industries/energy": { focus: ["Technical support", "Data quality workflows", "Reconciliation support"], services: ["/industries/it-help-desk", "/ai-data-services/ai-data-operations", "/bpo-managed-operations/finance-accounting"] },
 };
 
 /* ------------------------------------------------------ company, cases */

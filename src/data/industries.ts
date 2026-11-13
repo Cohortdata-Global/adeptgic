@@ -7,6 +7,7 @@ export const INDUSTRIES: Industry[] = [
   { name: "Healthcare & Life Sciences", tag: "AI · BPO", href: "/industries/healthcare", line: "Governed document workflows, domain datasets", image: "/media/company/health-records.jpg" },
   { name: "Retail & E-commerce", tag: "BPO", href: "/industries/retail", line: "Catalogue quality, order exceptions, returns support", image: "/media/company/support-hero.jpg" },
   { name: "Public Sector", tag: "BPO · GCC", href: "/industries/public-sector", line: "Records digitisation, citizen service queues", image: "/media/company/hero-city.jpg" },
+  { name: "IT Help Desk & Tech Support", tag: "BPO · AI", href: "/industries/it-help-desk", line: "L0–L3 help desk for SMBs, MSPs, SaaS and healthcare", image: "/media/company/bpo-floor.jpg" },
   { name: "Energy & Commodities", tag: "AI · GCC", href: "/industries/energy", line: "Document processing, field data preparation", image: "/media/ai/ai-aerial.jpg" },
 ];
 

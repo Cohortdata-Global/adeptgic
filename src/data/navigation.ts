@@ -21,7 +21,7 @@ export const NAV: NavGroup[] = [
       { label: "Data Annotation", href: "/ai-data-services/data-annotation", description: "Image, video, LiDAR and text" },
       { label: "Audio & Speech Data", href: "/ai-data-services/audio-speech-data", description: "Transcription and speaker labels" },
       { label: "Model Evaluation & Human Feedback", href: "/ai-data-services/model-evaluation", description: "Rubrics and reviewer scoring" },
-      { label: "Intelligent Process Automation", href: "/ai-data-services/process-automation", description: "Documents and tickets" },
+      { label: "Intelligent Process Automation", href: "/ai-data-services/process-automation", description: "RPA, documents and AI agents" },
       { label: "Applied AI & Data Engineering", href: "/ai-data-services/applied-ai", description: "Pipelines and integrations" },
     ],
     feature: {
@@ -55,8 +55,9 @@ export const NAV: NavGroup[] = [
     links: [
       { label: "Overview", href: "/bpo-managed-operations", description: "How we run operations" },
       { label: "Non-Voice Customer Support", href: "/bpo-managed-operations/customer-support", description: "Chat, email and tickets" },
-      { label: "Finance & Accounting Operations", href: "/bpo-managed-operations/finance-accounting", description: "Payables, receivables, reconciliation" },
-      { label: "IT Service Desk & Application Support", href: "/bpo-managed-operations/it-service-desk", description: "L1 and L2 support" },
+      { label: "Customer Experience (CXM)", href: "/bpo-managed-operations/customer-experience", description: "Omnichannel CX with AI" },
+      { label: "Finance & Accounting", href: "/bpo-managed-operations/finance-accounting", description: "AP, AR, close and FP&A" },
+      { label: "HR Global Services", href: "/bpo-managed-operations/hr-services", description: "Recruitment, HR ops, payroll" },
       { label: "E-commerce Operations", href: "/bpo-managed-operations/ecommerce", description: "Catalogue, orders, returns" },
     ],
     feature: {
@@ -77,6 +78,7 @@ export const NAV: NavGroup[] = [
       { label: "Transportation & Mobility", href: "/industries/mobility" },
       { label: "Public Sector", href: "/industries/public-sector" },
       { label: "Energy & Commodities", href: "/industries/energy" },
+      { label: "IT Help Desk & Tech Support", href: "/industries/it-help-desk" },
     ],
   },
   { label: "Case Studies", href: "/case-studies", links: [] },

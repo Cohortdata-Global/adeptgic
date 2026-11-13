@@ -5,6 +5,8 @@ import { VoiceAgentHero } from "@/components/sections/bpo/VoiceAgentHero";
 import { VoiceLibrarySection } from "@/components/sections/bpo/VoiceLibrarySection";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { BPO_HUB, servicesFor } from "@/data/pages";
+import { PageExtras } from "@/components/sections/service/PageExtras";
+import { HUB_EXTRAS } from "@/data/pageExtras";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 // Where AI sits in our managed operations (from the copy doc: AI assists, agents review and own complex cases).
@@ -32,9 +34,10 @@ export default function BpoPage() {
         <PointsGrid points={AI_IN_OPS} />
       </section>
       <section className="container pt-24 md:pt-36" aria-labelledby="bpo-services">
-        <SectionHead id="bpo-services" eyebrow="Services" lines={["Start with one queue", "or one process."]} side="Customer support, finance operations, IT support and e-commerce work, each with its own measures." />
+        <SectionHead id="bpo-services" eyebrow="Services" lines={["Start with one queue", "or one process."]} side="Customer experience, finance and accounting, HR, IT support and e-commerce work, each with its own measures." />
         <ServiceIndex items={items} />
       </section>
+      <PageExtras x={HUB_EXTRAS.bpo} id="bpo-hub" />
       <section className="container pt-24 md:pt-36" aria-labelledby="bpo-agreed">
         <SectionHead id="bpo-agreed" eyebrow="Before launch" lines={["Three things we agree", "before the first ticket."]} />
         <PointsGrid points={AGREED} />
