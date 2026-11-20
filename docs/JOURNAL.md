@@ -164,3 +164,13 @@ A running log of decisions and work. Newest entry at the top.
 - ClipMosaic tiles take an optional `href`.
 - 17 more Pexels clips and 11 Unsplash photos are in `public/media/services` (credits updated). That folder is about 21 MB.
 - Not yet extended: case studies and contact.
+
+## 20 Nov 2026: navbar no longer gets stuck
+- Mobile menu: smooth scrolling (Lenis) used to capture the wheel, so the open menu wouldn't scroll and the page behind it moved instead. Lenis now pauses while the menu is open (`data-lenis-prevent`, `overscroll-contain`).
+- Resizing past 1024px with the mobile menu open used to leave `body { overflow: hidden }`. The menu now closes at the breakpoint.
+- Desktop dropdown:
+  - Hover logic runs for mouse pointers only.
+  - Focus leaving the nav closes it; before, keyboard focus left it open.
+  - A pointer move or tap outside closes it, as do the window losing focus and scrolling with the pointer away.
+  - Route changes reset everything and blur the clicked link.
+- Checked with a Playwright script: 14 cases (hover, sweep, scroll, compact island, link click, keyboard, back navigation, touch tablet, mobile menu wheel, resize). All pass. The old build failed 3 of them.

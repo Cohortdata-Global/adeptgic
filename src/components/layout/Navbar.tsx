@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -24,19 +24,71 @@ export function Navbar() {
   const [inside, setInside] = useState(false);
   const [mobile, setMobile] = useState(false);
   const closeTimer = useRef<number>();
+  const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
+
+  /** Close everything now: the panel, the hover pill, and the "pointer is inside" state. */
+  const closeAll = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setPanel(null);
+    setInside(false);
+    setHovered(null);
+  }, []);
+  const scheduleClose = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(closeAll, 160);
+  }, [closeAll]);
 
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
-  useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 160));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setCompact(y > 160);
+    // Scrolling with the pointer away from the island means the user has moved on.
+    if ((panel !== null || inside) && !navRef.current?.matches(":hover")) closeAll();
+  });
 
   useEffect(() => {
-    setPanel(null);
+    closeAll();
     setMobile(false);
-  }, [pathname]);
+    // A clicked link keeps focus; drop it so focus doesn't reopen the panel on the next page.
+    if (navRef.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+  }, [pathname, closeAll]);
+
+  // Safety net for missed "leave" events: a pointer move or tap anywhere outside the island closes it,
+  // as does the window losing focus. Only listens while something is open.
+  useEffect(() => {
+    if (panel === null && !inside) return undefined;
+    const outside = (e: Event) => !navRef.current?.contains(e.target as Node);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && outside(e)) scheduleClose();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (outside(e)) closeAll();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("blur", closeAll);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("blur", closeAll);
+    };
+  }, [panel, inside, closeAll, scheduleClose]);
+
+  // The mobile menu shows below the lg breakpoint only; close it if the window grows past that.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setMobile(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
+    // Pause smooth scrolling while the menu is open, so the wheel scrolls the menu instead of the page behind it.
+    const lenis = (window as Window & { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    if (mobile) lenis?.stop();
+    else lenis?.start();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setPanel(null);
@@ -57,13 +109,6 @@ export function Navbar() {
     setDirection(panel === null ? 0 : i > panel ? 1 : -1);
     setPanel(i);
   };
-  const scheduleClose = () => {
-    closeTimer.current = window.setTimeout(() => {
-      setPanel(null);
-      setInside(false);
-      setHovered(null);
-    }, 160);
-  };
 
   const expanded = !compact || inside || panel !== null;
 
@@ -71,12 +116,20 @@ export function Navbar() {
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-4">
       <LayoutGroup>
         <nav
+          ref={navRef}
           aria-label="Main"
-          onMouseEnter={() => {
+          // Hover behaviour is for mice only: touch taps fire "enter" but never "leave", which left the panel stuck open.
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "mouse") return;
             window.clearTimeout(closeTimer.current);
             setInside(true);
           }}
-          onMouseLeave={scheduleClose}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") scheduleClose();
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) closeAll();
+          }}
           style={{ borderRadius: 26 }}
           className={cn(
             "pointer-events-auto relative w-full overflow-hidden border transition-[max-width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] border-white/10 bg-zinc-950/85 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md",
@@ -105,7 +158,8 @@ export function Navbar() {
                     <li key={g.label} className="relative">
                       <Link
                         to={g.href}
-                        onMouseEnter={() => {
+                        onPointerEnter={(e) => {
+                          if (e.pointerType !== "mouse") return;
                           setHovered(g.label);
                           openPanel(i);
                         }}
@@ -287,7 +341,8 @@ function MobilePanel({ onClose }: { onClose: () => void }) {
       animate={{ height: "calc(100svh - 92px)", opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}
       transition={{ duration: 0.5, ease: EASE }}
-      className="overflow-y-auto border-t border-white/[0.07] lg:hidden"
+      data-lenis-prevent
+      className="overflow-y-auto overscroll-contain border-t border-white/[0.07] lg:hidden"
     >
       <div className="flex min-h-full flex-col px-5 pb-6 pt-2">
         {NAV.map((g, i) => (
