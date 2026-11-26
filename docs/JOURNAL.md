@@ -174,3 +174,7 @@ A running log of decisions and work. Newest entry at the top.
   - A pointer move or tap outside closes it, as do the window losing focus and scrolling with the pointer away.
   - Route changes reset everything and blur the clicked link.
 - Checked with a Playwright script: 14 cases (hover, sweep, scroll, compact island, link click, keyboard, back navigation, touch tablet, mobile menu wheel, resize). All pass. The old build failed 3 of them.
+
+## 23 Nov 2026: Netlify deep links
+- The deploy failures ("Unsupported repository type", 20–22 Nov) were the Netlify ↔ GitHub link. The user re-linked the repo, and adeptgic.com now serves the navbar fix.
+- Inner pages returned 404 when opened directly or refreshed: there was no SPA fallback. Added `netlify.toml` with the build settings (npm run build → dist, Node 22), a `/* → /index.html 200` rewrite, and cache headers for /assets and /media.
