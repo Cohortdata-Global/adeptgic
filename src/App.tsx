@@ -18,6 +18,7 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const FinanceAccountingPage = lazy(() => import("@/pages/FinanceAccountingPage"));
 const HrServicesPage = lazy(() => import("@/pages/HrServicesPage"));
 const IpaPage = lazy(() => import("@/pages/IpaPage"));
+const PhysicalAiPage = lazy(() => import("@/pages/PhysicalAiPage"));
 const CxmPage = lazy(() => import("@/pages/CxmPage"));
 const ItHelpDeskPage = lazy(() => import("@/pages/ItHelpDeskPage"));
 const ComingSoonPage = lazy(() => import("@/pages/ComingSoonPage"));
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="gcc-services" element={<GccPage />} />
             <Route path="bpo-managed-operations" element={<BpoPage />} />
             <Route path="ai-data-services/process-automation" element={<IpaPage />} />
+            <Route path="ai-data-services/physical-ai" element={<PhysicalAiPage />} />
             <Route path="bpo-managed-operations/finance-accounting" element={<FinanceAccountingPage />} />
             <Route path="bpo-managed-operations/hr-services" element={<HrServicesPage />} />
             <Route path="bpo-managed-operations/customer-experience" element={<CxmPage />} />

@@ -178,3 +178,19 @@ A running log of decisions and work. Newest entry at the top.
 ## 23 Nov 2026: Netlify deep links
 - The deploy failures ("Unsupported repository type", 20–22 Nov) were the Netlify ↔ GitHub link. The user re-linked the repo, and adeptgic.com now serves the navbar fix.
 - Inner pages returned 404 when opened directly or refreshed: there was no SPA fallback. Added `netlify.toml` with the build settings (npm run build → dist, Node 22), a `/* → /index.html 200` rewrite, and cache headers for /assets and /media.
+
+## 26 Nov 2026: Physical AI page; navbar hover intent
+- New page `/ai-data-services/physical-ai`, from Physical_AI_Website_content_1.docx. It's listed second in the AI & Data Services menu, in the AI hub's service list and in the footer. Sections live in `src/components/sections/physical/`, copy in `src/data/physicalAi.ts`.
+  - Hero: episode review console. Robot teleop, human demonstration and multi-camera clips, an action timeline synced to the video (drag to scrub), and QA checks that tick off.
+  - The 9-stage lifecycle track.
+  - Explorer for the 8 services with all capabilities.
+  - "Try the reviewer's view": a rubric scorer that feeds a benchmark board. The seeded rows are marked as examples.
+  - Industries mosaic of robotics clips plus all 12 industries.
+  - Why Adept (5), trust panel (6 approach items), the 4 anonymised engagements with the NDA note, the 4 engagement options and the Humanoids Summit banner.
+- Media: 10 Pexels robotics clips (pa-*.mp4) in public/media/services, credited in CREDITS.md.
+- Navbar:
+  - Hover intent: panels open after a 140 ms rest, so passing over the nav doesn't drop a panel.
+  - Focus restored by the browser after a mouse click no longer reopens a panel when you return to the tab. Focus now opens panels only when it's keyboard focus (`:focus-visible`).
+  - Regression suite: 16 checks, all pass.
+- ClipMosaic: tall tiles span two rows only from md up; on phones they were twice the screen height.
+- Deep links confirmed working on adeptgic.com after the netlify.toml push.

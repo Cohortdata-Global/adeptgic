@@ -115,6 +115,16 @@ export const SERVICES: ServiceDetail[] = [
     tags: ["Rubrics", "Pairwise review", "Error taxonomy", "Expert review"],
   },
   {
+    slug: "/ai-data-services/physical-ai",
+    pillar: "ai",
+    name: "Physical AI & Humanoid Robotics",
+    title: "Scaling data operations for humanoid robotics and Physical AI",
+    intro: ["Robot learning datasets, multimodal sensor annotation, teleoperation review, human feedback and robotics benchmarking."],
+    cta: "Book a Discovery Workshop",
+    media: { video: "/media/services/pa-chess.mp4", poster: "/media/services/pa-chess.jpg" },
+    tags: ["Robot learning", "Teleoperation", "Sensor fusion", "Benchmarking"],
+  },
+  {
     slug: "/ai-data-services/process-automation",
     pillar: "ai",
     name: "Intelligent Process Automation",
@@ -269,6 +279,7 @@ export const SERVICES: ServiceDetail[] = [
 
 /** Services with their own purpose-built page (not the generic ServiceDetailPage). */
 export const CUSTOM_PAGES = new Set([
+  "/ai-data-services/physical-ai",
   "/ai-data-services/process-automation",
   "/bpo-managed-operations/finance-accounting",
   "/bpo-managed-operations/hr-services",

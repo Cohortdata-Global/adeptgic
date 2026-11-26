@@ -17,6 +17,7 @@ export const NAV: NavGroup[] = [
     summary: "Training data, model evaluation and workflow automation.",
     links: [
       { label: "Overview", href: "/ai-data-services", description: "All AI and data work" },
+      { label: "Physical AI & Humanoid Robotics", href: "/ai-data-services/physical-ai", description: "Robot learning data and evaluation" },
       { label: "AI Data Operations", href: "/ai-data-services/ai-data-operations", description: "Repeatable data programmes" },
       { label: "Data Annotation", href: "/ai-data-services/data-annotation", description: "Image, video, LiDAR and text" },
       { label: "Audio & Speech Data", href: "/ai-data-services/audio-speech-data", description: "Transcription and speaker labels" },

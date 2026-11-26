@@ -24,12 +24,18 @@ export function Navbar() {
   const [inside, setInside] = useState(false);
   const [mobile, setMobile] = useState(false);
   const closeTimer = useRef<number>();
+  const openTimer = useRef<number>();
   const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
 
   /** Close everything now: the panel, the hover pill, and the "pointer is inside" state. */
   const closeAll = useCallback(() => {
     window.clearTimeout(closeTimer.current);
+    window.clearTimeout(openTimer.current);
+    // Drop mouse-click focus left on a nav link; otherwise the browser restores it when the tab
+    // regains focus and the dropdown reopens on its own.
+    const a = document.activeElement as HTMLElement | null;
+    if (a && navRef.current?.contains(a) && !a.matches(":focus-visible")) a.blur();
     setPanel(null);
     setInside(false);
     setHovered(null);
@@ -101,6 +107,7 @@ export function Navbar() {
 
   const openPanel = (i: number) => {
     window.clearTimeout(closeTimer.current);
+    window.clearTimeout(openTimer.current);
     if (!NAV[i].links.length) {
       // Items without a dropdown close the panel after a beat, so sweeping across them does not flicker it shut and open.
       closeTimer.current = window.setTimeout(() => setPanel(null), 220);
@@ -108,6 +115,13 @@ export function Navbar() {
     }
     setDirection(panel === null ? 0 : i > panel ? 1 : -1);
     setPanel(i);
+  };
+  /** Hover intent: when nothing is open, wait for the pointer to rest briefly, so passing over the
+   *  navbar on the way to the page doesn't drop a panel over it. Switching between open panels is instant. */
+  const hoverPanel = (i: number) => {
+    window.clearTimeout(openTimer.current);
+    if (panel !== null) return openPanel(i);
+    openTimer.current = window.setTimeout(() => openPanel(i), 140);
   };
 
   const expanded = !compact || inside || panel !== null;
@@ -161,9 +175,13 @@ export function Navbar() {
                         onPointerEnter={(e) => {
                           if (e.pointerType !== "mouse") return;
                           setHovered(g.label);
-                          openPanel(i);
+                          hoverPanel(i);
                         }}
-                        onFocus={() => openPanel(i)}
+                        onPointerLeave={() => window.clearTimeout(openTimer.current)}
+                        // Keyboard focus only: focus restored after a mouse click must not open the panel.
+                        onFocus={(e) => {
+                          if (e.currentTarget.matches(":focus-visible")) openPanel(i);
+                        }}
                         aria-expanded={g.links.length ? panel === i : undefined}
                         className={cn(
                           "relative z-10 flex items-center gap-1 px-3.5 py-2 text-[13.5px] transition-colors",

@@ -35,7 +35,7 @@ export function ClipMosaic({ tiles }: { tiles: Tile[] }) {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
           transition={{ delay: (i % 4) * 0.08, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className={cn("group relative overflow-hidden rounded-[22px] border border-white/10 bg-zinc-900", SIZE[t.size ?? "base"], t.size === "tall" && "row-span-2")}
+          className={cn("group relative overflow-hidden rounded-[22px] border border-white/10 bg-zinc-900", SIZE[t.size ?? "base"])}
         >
           {t.video ? (
             <LoopVideo src={t.video} poster={t.image} label={t.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]" />
