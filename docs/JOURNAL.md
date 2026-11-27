@@ -194,3 +194,8 @@ A running log of decisions and work. Newest entry at the top.
   - Regression suite: 16 checks, all pass.
 - ClipMosaic: tall tiles span two rows only from md up; on phones they were twice the screen height.
 - Deep links confirmed working on adeptgic.com after the netlify.toml push.
+
+## 27 Nov 2026: Physical AI on the homepage and in the menu
+- The menu link already existed (second in AI & Data Services, live since da5d2f3). To make it stand out, it now has a "New" badge (desktop and mobile), and the AI dropdown's featured video card is Physical AI, linking to the page. NavLink takes an optional `badge` and feature cards an optional `href`.
+- Homepage: new `PhysicalAiSection` right after "Training data, collected for your models." It has copy, capability chips and CTAs beside the live EpisodeDemo console from the Physical AI hero.
+- EpisodeDemo: the episode label truncates on phones so it no longer overlaps the timer.

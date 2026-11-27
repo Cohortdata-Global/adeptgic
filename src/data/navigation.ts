@@ -1,13 +1,13 @@
 import { bpoClip } from "./bpoClips";
 // Header navigation, from "Adept_GIC_Website_Navigation_and_Copy.docx".
 
-export type NavLink = { label: string; href: string; description?: string };
+export type NavLink = { label: string; href: string; description?: string; badge?: string };
 export type NavGroup = {
   label: string;
   href: string;
   summary?: string;
   links: NavLink[];
-  feature?: { title: string; text: string; video?: string; poster: string };
+  feature?: { title: string; text: string; video?: string; poster: string; href?: string };
 };
 
 export const NAV: NavGroup[] = [
@@ -17,7 +17,7 @@ export const NAV: NavGroup[] = [
     summary: "Training data, model evaluation and workflow automation.",
     links: [
       { label: "Overview", href: "/ai-data-services", description: "All AI and data work" },
-      { label: "Physical AI & Humanoid Robotics", href: "/ai-data-services/physical-ai", description: "Robot learning data and evaluation" },
+      { label: "Physical AI & Humanoid Robotics", href: "/ai-data-services/physical-ai", description: "Robot learning data and evaluation", badge: "New" },
       { label: "AI Data Operations", href: "/ai-data-services/ai-data-operations", description: "Repeatable data programmes" },
       { label: "Data Annotation", href: "/ai-data-services/data-annotation", description: "Image, video, LiDAR and text" },
       { label: "Audio & Speech Data", href: "/ai-data-services/audio-speech-data", description: "Transcription and speaker labels" },
@@ -26,10 +26,11 @@ export const NAV: NavGroup[] = [
       { label: "Applied AI & Data Engineering", href: "/ai-data-services/applied-ai", description: "Pipelines and integrations" },
     ],
     feature: {
-      title: "Data Annotation",
-      text: "Your taxonomy, calibrated reviewers, audited batches.",
-      video: "/media/ai/seg-crossing.mp4",
-      poster: "/media/ai/seg-crossing.jpg",
+      title: "New: Physical AI & Humanoid Robotics",
+      text: "Robot learning data, teleoperation review and robotics benchmarking.",
+      video: "/media/services/pa-chess.mp4",
+      poster: "/media/services/pa-chess.jpg",
+      href: "/ai-data-services/physical-ai",
     },
   },
   {

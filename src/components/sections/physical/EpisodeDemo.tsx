@@ -95,9 +95,11 @@ export function EpisodeDemo() {
           <span className="absolute right-2 top-2 size-4 border-r border-t border-brand/80" />
           <span className="absolute bottom-2 left-2 size-4 border-b border-l border-brand/80" />
           <span className="absolute bottom-2 right-2 size-4 border-b border-r border-brand/80" />
-          <span className="absolute left-4 top-3 flex items-center gap-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-200">
-            <span className={cn("size-1.5 rounded-full", paused ? "bg-zinc-500" : "animate-pulse bg-red-500")} />
-            EP-{String(4120 + ep).padStart(5, "0")} · {e.kind}
+          <span className="absolute left-4 top-3 flex max-w-[calc(100%-6.5rem)] items-center gap-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-200">
+            <span className={cn("size-1.5 shrink-0 rounded-full", paused ? "bg-zinc-500" : "animate-pulse bg-red-500")} />
+            <span className="truncate">
+              EP-{String(4120 + ep).padStart(5, "0")} · {e.kind}
+            </span>
           </span>
           <span className="absolute right-4 top-3 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300 [font-variant-numeric:tabular-nums]">{fmt(t)}</span>
           <AnimatePresence mode="wait">

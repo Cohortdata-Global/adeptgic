@@ -317,7 +317,10 @@ const Panel = forwardRef<HTMLDivElement, { group: NavGroup; direction: number }>
             <motion.li key={l.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i + 0.05, duration: 0.3 }}>
               <Link to={l.href} className="group flex items-center justify-between rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/[0.05]">
                 <span className="flex flex-col">
-                  <span className="text-[14.5px] text-zinc-100">{l.label}</span>
+                  <span className="flex items-center gap-2 text-[14.5px] text-zinc-100">
+                    {l.label}
+                    {l.badge && <span className="rounded-full bg-brand px-1.5 py-px font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] text-black">{l.badge}</span>}
+                  </span>
                   {l.description && <span className="text-[12.5px] text-zinc-500">{l.description}</span>}
                 </span>
                 <span className="grid size-7 place-items-center rounded-full border border-white/10 opacity-0 transition-all group-hover:opacity-100">
@@ -329,7 +332,7 @@ const Panel = forwardRef<HTMLDivElement, { group: NavGroup; direction: number }>
         </ul>
       </div>
       {group.feature ? (
-        <Link to={group.href} className="group relative h-[230px] overflow-hidden rounded-2xl">
+        <Link to={group.feature.href ?? group.href} className="group relative h-[230px] overflow-hidden rounded-2xl">
           {group.feature.video ? (
             <LoopVideo src={group.feature.video} poster={group.feature.poster} className="transition-transform duration-700 group-hover:scale-105" />
           ) : (
@@ -386,7 +389,10 @@ function MobilePanel({ onClose }: { onClose: () => void }) {
                   {g.links.map((l) => (
                     <li key={l.href}>
                       <Link to={l.href} onClick={onClose} className="flex items-center justify-between py-2.5 text-zinc-400">
-                        {l.label}
+                        <span className="flex items-center gap-2">
+                          {l.label}
+                          {l.badge && <span className="rounded-full bg-brand px-1.5 py-px font-mono text-[9.5px] uppercase text-black">{l.badge}</span>}
+                        </span>
                         <ArrowUpRight className="size-4 text-zinc-600" />
                       </Link>
                     </li>

@@ -13,6 +13,7 @@ const named = <K extends string>(load: () => Promise<Record<K, React.ComponentTy
 const ClientLogosSection = named(() => import("@/components/sections/home/ClientLogosSection"), "ClientLogosSection");
 const OfferingsAccordion = named(() => import("@/components/sections/home/OfferingsAccordion"), "OfferingsAccordion");
 const AiDataSection = named(() => import("@/components/sections/home/AiDataSection"), "AiDataSection");
+const PhysicalAiSection = named(() => import("@/components/sections/home/PhysicalAiSection"), "PhysicalAiSection");
 const GccBuilderSection = named(() => import("@/components/sections/home/GccBuilderSection"), "GccBuilderSection");
 const BpoPhoneSection = named(() => import("@/components/sections/home/BpoPhoneSection"), "BpoPhoneSection");
 const IndustriesTrack = named(() => import("@/components/sections/home/IndustriesTrack"), "IndustriesTrack");
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Deferred minHeight={H.clients}><ClientLogosSection /></Deferred>
       <Deferred minHeight={H.offerings} id="offerings"><OfferingsAccordion /></Deferred>
       <Deferred minHeight={H.aidata}><AiDataSection /></Deferred>
+      <Deferred minHeight={H.physical}><PhysicalAiSection /></Deferred>
       <Deferred minHeight={H.gcc}><GccBuilderSection /></Deferred>
       <Deferred minHeight={H.bpo}><BpoPhoneSection /></Deferred>
       <Deferred minHeight={H.industries}><IndustriesTrack /></Deferred>
@@ -45,4 +47,4 @@ export default function HomePage() {
 }
 
 /** Space reserved for each section before it mounts (desktop heights, measured). */
-const H = { clients: 380, offerings: 1060, aidata: 1000, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 770 };
+const H = { clients: 380, offerings: 1060, aidata: 1000, physical: 820, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 770 };
