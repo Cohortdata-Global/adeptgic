@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { BlurWords, Eyebrow, rise, EASE } from "@/components/sections/heroes/parts";
 import { RibbonCanvas } from "@/components/motion/RibbonCanvas";
@@ -11,6 +12,9 @@ const field = "w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 py-
 
 export default function ContactPage() {
   usePageTitle("Contact");
+  // A quote or "Contact sales" from the data catalogue arrives as ?need=… and pre-fills the message.
+  const [params] = useSearchParams();
+  const prefill = params.get("need") ?? "";
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -95,7 +99,7 @@ export default function ContactPage() {
               </div>
               <label className="flex flex-col gap-2 text-[13px] text-zinc-400">
                 What Do You Need Help With
-                <textarea required name="need" rows={5} className={field} placeholder="The work, expected volumes or team size, and anything we should know." />
+                <textarea required name="need" rows={prefill ? 9 : 5} defaultValue={prefill} className={field} placeholder="The work, expected volumes or team size, and anything we should know." />
               </label>
               <label className="flex flex-col gap-2 text-[13px] text-zinc-400">
                 Expected Start Date

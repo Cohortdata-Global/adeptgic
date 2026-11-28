@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { RibbonCanvas } from "@/components/motion/RibbonCanvas";
+import { DataCatalog } from "@/components/sections/catalog/DataCatalog";
 
-/** Closing call to action with the three details the team needs to scope a first engagement. */
-export function CtaSection() {
+/** Closing call to action with the three details the team needs to scope a first engagement.
+ *  With `catalog`, the dataset catalogue (with quote and contact sales) replaces the short form. */
+export function CtaSection({ catalog = false }: { catalog?: boolean }) {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -20,9 +22,17 @@ export function CtaSection() {
           need to <span className="font-mono font-normal tracking-[-0.08em] text-brand">deliver.</span>
         </h2>
         <p className="mt-6 max-w-lg text-zinc-400">
-          Share your priority, expected volumes or team size, and target start date. We'll use those details to scope a first engagement with you.
+          {catalog
+            ? "Browse ready-to-license datasets, add them to a quote, or talk to sales about custom collection and annotation."
+            : "Share your priority, expected volumes or team size, and target start date. We'll use those details to scope a first engagement with you."}
         </p>
+        {catalog && (
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mt-14 w-full max-w-[1300px] rounded-[28px] border border-white/10 bg-zinc-950/85 p-5 backdrop-blur-xl md:p-10">
+            <DataCatalog />
+          </motion.div>
+        )}
 
+        {!catalog && (
         <motion.form
           onSubmit={onSubmit}
           initial={{ opacity: 0, y: 30 }}
@@ -51,6 +61,7 @@ export function CtaSection() {
             {sent ? "Thanks, we'll be in touch" : "Discuss Your Requirements"}
           </button>
         </motion.form>
+        )}
       </div>
     </section>
   );

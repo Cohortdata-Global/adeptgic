@@ -199,3 +199,15 @@ A running log of decisions and work. Newest entry at the top.
 - The menu link already existed (second in AI & Data Services, live since da5d2f3). To make it stand out, it now has a "New" badge (desktop and mobile), and the AI dropdown's featured video card is Physical AI, linking to the page. NavLink takes an optional `badge` and feature cards an optional `href`.
 - Homepage: new `PhysicalAiSection` right after "Training data, collected for your models." It has copy, capability chips and CTAs beside the live EpisodeDemo console from the Physical AI hero.
 - EpisodeDemo: the episode label truncates on phones so it no longer overlaps the timer.
+
+## 28 Nov 2026: data catalogue and dataset voice samples
+- New Appen-style catalogue in `src/components/sections/catalog/DataCatalog.tsx`, with data in `src/data/datasets.ts`. It has 25 datasets: 18 call-centre and 4 conversation datasets from the Adept dataset sheet, UK Consultation Audio (from the PDF), US Doctor–Patient Conversations (2,000 h) and Infographic Images (200,000).
+  - Numbered category tabs, search, and Language / Domain / Transcript filters.
+  - Rows expand into a description and spec sheet.
+  - Add to quote, plus a floating "Request a quote (n)" button that opens a drawer. "Continue" goes to /contact?need=… with the datasets pre-filled; "Contact sales" does the same for one dataset.
+  - The Drive sample links are not published.
+- Placement: the homepage closing section (`<CtaSection catalog />`) shows the catalogue instead of the 3-field form; other pages keep the form. The AI & Data Services page has it right after the AI data / voice section (#data-catalog). The ContactPage message pre-fills from ?need=.
+- Voice samples (the user confirmed the data owners cleared public playback): 5 clips in `public/media/datasets`, 7–11 s each, mono 64 kbps, loudness-normalised. They're on the rows and in a "Listen to samples" strip.
+  - Each window was chosen from transcripts (the supplied XML/CSV, or faster-whisper), then the cut clip was re-transcribed to confirm it contains no names, numbers or health details.
+  - Originals and working files are in docs/reference/datasets (gitignored).
+- The AI hub's services heading now counts the services ("8 ways to work").

@@ -18,7 +18,8 @@ const GccBuilderSection = named(() => import("@/components/sections/home/GccBuil
 const BpoPhoneSection = named(() => import("@/components/sections/home/BpoPhoneSection"), "BpoPhoneSection");
 const IndustriesTrack = named(() => import("@/components/sections/home/IndustriesTrack"), "IndustriesTrack");
 const OfficesSection = named(() => import("@/components/sections/home/OfficesSection"), "OfficesSection");
-const CtaSection = named(() => import("@/components/sections/home/CtaSection"), "CtaSection");
+const CtaSection = lazy(() => import("@/components/sections/home/CtaSection").then((m) => ({ default: m.CtaSection })));
+loaders.push(() => import("@/components/sections/home/CtaSection"));
 
 export default function HomePage() {
   useEffect(() => {
@@ -41,10 +42,10 @@ export default function HomePage() {
       <Deferred minHeight={H.bpo}><BpoPhoneSection /></Deferred>
       <Deferred minHeight={H.industries}><IndustriesTrack /></Deferred>
       <Deferred minHeight={H.offices}><OfficesSection /></Deferred>
-      <Deferred minHeight={H.cta}><CtaSection /></Deferred>
+      <Deferred minHeight={H.cta}><CtaSection catalog /></Deferred>
     </>
   );
 }
 
 /** Space reserved for each section before it mounts (desktop heights, measured). */
-const H = { clients: 380, offerings: 1060, aidata: 1000, physical: 820, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 770 };
+const H = { clients: 380, offerings: 1060, aidata: 1000, physical: 820, gcc: 1000, bpo: 1080, industries: 800, offices: 930, cta: 1600 };

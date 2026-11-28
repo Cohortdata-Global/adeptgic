@@ -3,6 +3,7 @@ import { SectionHead } from "@/components/sections/heroes/parts";
 import { ServiceIndex } from "@/components/sections/shared/ServiceIndex";
 import { PointsGrid } from "@/components/sections/shared/PointsGrid";
 import { AiDataSection } from "@/components/sections/home/AiDataSection";
+import { DataCatalog } from "@/components/sections/catalog/DataCatalog";
 import { ClientLogosSection } from "@/components/sections/home/ClientLogosSection";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { AI_HUB, servicesFor } from "@/data/pages";
@@ -33,10 +34,13 @@ export default function AiDataPage() {
         classes={CLASSES}
       />
       <section className="container pt-24 md:pt-36" aria-labelledby="ai-services">
-        <SectionHead id="ai-services" eyebrow="Services" lines={["Six ways to work", "with our AI teams."]} side="Start with the data your models learn from, the review of what they produce, or the workflows you want AI to take on." />
+        <SectionHead id="ai-services" eyebrow="Services" lines={[`${items.length} ways to work`, "with our AI teams."]} side="Start with the data your models learn from, the review of what they produce, or the workflows you want AI to take on." />
         <ServiceIndex items={items} />
       </section>
       <AiDataSection />
+      <section id="data-catalog" className="container scroll-mt-28 pt-24 md:pt-36" aria-label="Data catalogue">
+        <DataCatalog />
+      </section>
       <section className="container pt-24 md:pt-36" aria-labelledby="ai-ops">
         <SectionHead id="ai-ops" eyebrow="AI Data Operations" lines={["A repeatable operation", "for every batch."]} side="We define the data requirements, prepare instructions for reviewers, and agree on the checks each batch must pass." />
         <PointsGrid points={AI_HUB.operations} />
