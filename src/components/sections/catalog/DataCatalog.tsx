@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Mail, Pause, Play, Plus, Search, Tag, X } from "lucide-react";
-import { CATEGORIES, DATASETS, type CategoryId, type Dataset } from "@/data/datasets";
+import { CATEGORIES, DATASETS, samplesOf, type CategoryId, type Dataset } from "@/data/datasets";
 import { cn } from "@/lib/utils";
 
 type Tab = "all" | CategoryId;
@@ -43,7 +43,7 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
   const [q, setQ] = useState("");
   const [lang, setLang] = useState("All");
   const [domain, setDomain] = useState("All");
-  const [tr, setTr] = useState<"All" | "Included" | "Not included">("All");
+  const [region, setRegion] = useState("All");
   const [open, setOpen] = useState<string | null>(null);
   const [quote, setQuote] = useState<string[]>([]);
   const [drawer, setDrawer] = useState(false);
@@ -51,29 +51,30 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
   const inTab = useMemo(() => DATASETS.filter((d) => tab === "all" || d.category === tab), [tab]);
   const langs = useMemo(() => unique(inTab.flatMap((d) => d.languages).filter((l) => l !== "—")), [inTab]);
   const domains = useMemo(() => unique(inTab.flatMap((d) => d.domains)), [inTab]);
+  const regions = useMemo(() => unique(inTab.flatMap((d) => d.regions).filter((r) => r !== "—")), [inTab]);
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
     return inTab.filter(
       (d) =>
         (lang === "All" || d.languages.includes(lang)) &&
         (domain === "All" || d.domains.includes(domain)) &&
-        (tr === "All" || (tr === "Included" ? d.transcript === true : d.transcript === false)) &&
-        (!s || [d.name, d.id, d.text, ...d.languages, ...d.domains].join(" ").toLowerCase().includes(s)),
+        (region === "All" || d.regions.includes(region)) &&
+        (!s || [d.name, d.id, d.text, ...d.languages, ...d.domains, ...d.regions, ...(d.parts ?? []).map((p) => p.name)].join(" ").toLowerCase().includes(s)),
     );
-  }, [inTab, lang, domain, tr, q]);
+  }, [inTab, lang, domain, region, q]);
 
   const pickTab = (t: Tab) => {
     setTab(t);
     setLang("All");
     setDomain("All");
-    setTr("All");
+    setRegion("All");
     setOpen(null);
   };
   const clear = () => {
     setQ("");
     setLang("All");
     setDomain("All");
-    setTr("All");
+    setRegion("All");
   };
   const toggleQuote = (id: string) => setQuote((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
   const quoted = DATASETS.filter((d) => quote.includes(d.id));
@@ -105,14 +106,15 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
       <div className="mt-7 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3 md:flex-row md:items-center">
         <span className="shrink-0 px-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">Listen to samples</span>
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
-          {DATASETS.filter((d) => d.sample).map((d) => {
-            const on = sample.playing === d.id;
+          {DATASETS.flatMap(samplesOf).map(({ dataset: d, part }) => {
+            const key = `${d.id}:${part.name}`;
+            const on = sample.playing === key;
             return (
-              <button key={d.id} type="button" onClick={() => sample.toggle(d.id, d.sample!)} aria-label={`${on ? "Pause" : "Play"} sample: ${d.name}`} className={cn("flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-[13px] transition-colors", on ? "border-brand bg-brand/15 text-white" : "border-white/12 text-zinc-300 hover:border-white/30")}>
+              <button key={key} type="button" onClick={() => sample.toggle(key, part.sample!)} aria-label={`${on ? "Pause" : "Play"} sample: ${d.name}, ${part.name}`} className={cn("flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-[13px] transition-colors", on ? "border-brand bg-brand/15 text-white" : "border-white/12 text-zinc-300 hover:border-white/30")}>
                 <span className={cn("grid size-7 place-items-center rounded-full", on ? "bg-brand text-black" : "bg-white text-black")}>{on ? <Pause className="size-3" /> : <Play className="size-3 translate-x-px" />}</span>
                 <span className="flex flex-col items-start leading-tight">
                   <span>{d.languages[0]}</span>
-                  <span className="text-[11px] text-zinc-500">{d.domains[0]}</span>
+                  <span className="text-[11px] text-zinc-500">{part.name}</span>
                 </span>
                 <span aria-hidden className="ml-1 flex h-4 items-end gap-[2px]">
                   {[0.5, 0.9, 0.6, 1, 0.7].map((h, i) => (
@@ -143,7 +145,7 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
             <span className="font-mono text-[12px] text-zinc-500">{`${String(CATEGORIES.findIndex((c) => c.id === tab) + 1).padStart(2, "0")} / ${String(CATEGORIES.length).padStart(2, "0")}`}</span>
             <span className="text-[22px] font-medium tracking-[-0.03em]">{cat?.name ?? "All datasets"}</span>
           </p>
-          <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-zinc-400">{cat?.text ?? "Speech, conversation, clinical and image datasets ready to license, with samples and documentation for evaluation."}</p>
+          <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-zinc-400">{cat?.text ?? "Speech, broadcast, clinical audio, medical imaging, egocentric video, video, facial and image datasets ready to license, with samples and documentation for evaluation."}</p>
         </motion.div>
       </AnimatePresence>
 
@@ -152,7 +154,7 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
         {[
           ["Language", lang, setLang, ["All", ...langs]],
           ["Domain / subject area", domain, setDomain, ["All", ...domains]],
-          ["Transcript", tr, setTr, ["All", "Included", "Not included"]],
+          ["Region / country", region, setRegion, ["All", ...regions]],
         ].map(([label, value, set, opts]) => (
           <label key={label as string} className="flex flex-col gap-1 rounded-xl bg-white/[0.04] px-4 py-2.5">
             <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">{label as string}</span>
@@ -206,7 +208,8 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
                   <button type="button" onClick={() => setOpen(isOpen ? null : d.id)} className="text-left">
                     <span className="flex flex-wrap items-center gap-2 text-[16px] font-medium leading-snug tracking-[-0.01em]">
                       {d.name}
-                      {d.sample && <span className="rounded-full border border-brand/40 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.08em] text-brand">Sample</span>}
+                      {samplesOf(d).length > 0 && <span className="rounded-full border border-brand/40 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.08em] text-brand">Sample</span>}
+                      {d.parts && d.parts.length > 1 && <span className="rounded-full border border-white/12 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.08em] text-zinc-400">{d.parts.length} {(d.partLabel ?? "parts").toLowerCase()}</span>}
                     </span>
                     <span className="mt-0.5 block font-mono text-[11.5px] text-zinc-500">{d.id}</span>
                   </button>
@@ -226,23 +229,55 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
                       <div className="grid gap-6 px-4 pb-6 pt-2 md:pl-[96px] md:pr-6 lg:grid-cols-[minmax(0,1fr)_auto]">
                         <div>
                           <p className="max-w-3xl text-[15px] leading-relaxed text-zinc-300">{d.text}</p>
-                          <span className="mt-5 block font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">Spec sheet</span>
-                          <dl className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {d.spec.map(([k, v]) => (
-                              <div key={k}>
-                                <dt className="text-[12.5px] text-zinc-500">{k}</dt>
-                                <dd className="mt-1 font-mono text-[13.5px] leading-snug text-zinc-100">{v}</dd>
-                              </div>
-                            ))}
-                          </dl>
+                          {d.spec && (
+                            <>
+                              <span className="mt-5 block font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">Spec sheet</span>
+                              <dl className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+                                {d.spec.map(([k, v]) => (
+                                  <div key={k}>
+                                    <dt className="text-[12.5px] text-zinc-500">{k}</dt>
+                                    <dd className="mt-1 font-mono text-[13.5px] leading-snug text-zinc-100">{v}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            </>
+                          )}
+                          {d.parts && (
+                            <>
+                              <span className="mt-5 block font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">{d.partLabel ?? "Spec sheet"}</span>
+                              <ul className="mt-3 overflow-hidden rounded-xl border border-white/[0.08]">
+                                {d.parts.map((p) => {
+                                  const key = `${d.id}:${p.name}`;
+                                  const on = sample.playing === key;
+                                  return (
+                                    <li key={p.name} className="grid gap-3 border-b border-white/[0.06] px-4 py-3.5 last:border-0 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto] md:items-center">
+                                      <span className="flex items-baseline justify-between gap-3 md:block">
+                                        <span className="block text-[14.5px] text-white">{p.name}</span>
+                                        <span className="font-mono text-[13px] text-brand md:mt-0.5 md:block">{p.qty}</span>
+                                      </span>
+                                      <span className="flex flex-wrap gap-x-4 gap-y-1">
+                                        {p.spec.map(([k, v]) => (
+                                          <span key={k} className="text-[12.5px] text-zinc-500">
+                                            {k} <span className="font-mono text-zinc-200">{v}</span>
+                                          </span>
+                                        ))}
+                                      </span>
+                                      {p.sample ? (
+                                        <button type="button" onClick={() => sample.toggle(key, p.sample!)} aria-label={`${on ? "Pause" : "Play"} sample: ${p.name}`} className={cn("flex h-9 w-fit items-center gap-2 rounded-full px-3.5 text-[13px] transition-colors", on ? "bg-brand text-black" : "border border-brand/50 text-brand hover:bg-brand/10")}>
+                                          {on ? <Pause className="size-3.5" /> : <Play className="size-3.5" />} {on ? "Playing" : "Sample"}
+                                        </button>
+                                      ) : (
+                                        <span className="hidden md:block" />
+                                      )}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </>
+                          )}
                           {d.note && <p className="mt-4 text-[12.5px] italic text-zinc-500">{d.note}</p>}
                         </div>
                         <div className="flex flex-wrap items-start gap-2 lg:flex-col lg:items-stretch">
-                          {d.sample && (
-                            <button type="button" onClick={() => sample.toggle(d.id, d.sample!)} className={cn("flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] transition-colors", sample.playing === d.id ? "bg-brand text-black" : "border border-brand/50 text-brand hover:bg-brand/10")}>
-                              {sample.playing === d.id ? <Pause className="size-4" /> : <Play className="size-4" />} {sample.playing === d.id ? "Playing sample" : "Play sample"}
-                            </button>
-                          )}
                           <button type="button" onClick={() => toggleQuote(d.id)} className={cn("flex h-11 items-center justify-center gap-2 rounded-full border px-5 text-[14px] transition-colors", inQuote ? "border-brand bg-brand/15 text-brand" : "border-white/15 text-zinc-200 hover:border-white/40")}>
                             {inQuote ? <Check className="size-4" /> : <Tag className="size-4" />} {inQuote ? "Added to quote" : "Add to quote"}
                           </button>

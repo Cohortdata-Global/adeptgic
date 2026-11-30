@@ -211,3 +211,14 @@ A running log of decisions and work. Newest entry at the top.
   - Each window was chosen from transcripts (the supplied XML/CSV, or faster-whisper), then the cut clip was re-transcribed to confirm it contains no names, numbers or health details.
   - Originals and working files are in docs/reference/datasets (gitignored).
 - The AI hub's services heading now counts the services ("8 ways to work").
+
+## 30 Nov 2026: full dataset catalogue, grouped by language; AI menu
+- `src/data/datasets.ts` rebuilt from every tab of the "OTS Dataset Catalogue 2026" workbook. 40 rows in 8 categories:
+  - Speech & Call Centre, grouped by language: Hindi, English, Tamil, Malayalam, Russian, Kannada, Marathi, Telugu, Spanish. The South Indian e-commerce set is split into its four languages.
+  - Radio & Podcast (6 languages).
+  - Medical Audio: one English group with the UK consultations, the US doctor–patient set, dictation and healthcare calls.
+  - Medical Imaging: X-ray, MRI, CT, ultrasound (DICOM).
+  - Egocentric Video (10), Video (4), Facial Data (5), Image Data (infographics).
+- Grouped rows expand into a parts list, each part with its own specs and, where available, a sample. The filters are now Language, Domain and Region.
+- Not published: Drive sample links, and the Video tab's named podcast samples (real people and channels).
+- AI & Data Services menu: the "Overview" link is removed, so Physical AI is first. The panel heading still links to /ai-data-services.
