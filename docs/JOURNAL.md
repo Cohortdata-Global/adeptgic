@@ -235,3 +235,7 @@ A running log of decisions and work. Newest entry at the top.
 - Progress dashes under the headline show time to the next one and can be clicked to jump. Rotation pauses offscreen, in a hidden tab, and with reduced motion (which shows the first headline only).
 - All headlines sit invisibly in one grid cell so the block keeps the tallest height and nothing below moves (checked at 1440 and 390 px). Screen readers and SEO get the first headline.
 - The grey-fade gradient is applied per letter, because background-clip text doesn't paint through transformed children.
+- Update: the headline animation now uses Magic UI's Text3DFlip cube technique (credit @AayushBharti). Each letter is a cube pivoting on its centre (translateZ ±0.5lh): the front face is the letter, the top face is an orange copy.
+  - Headlines roll in and out on the X axis with a spring, staggered from the centre.
+  - Hovering flips every cube to its orange face and snaps back, as in the reference.
+  - The progress dashes are removed.

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useAnimate, useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const HEADLINES: [string, string][] = [
@@ -11,34 +11,51 @@ const HEADLINES: [string, string][] = [
 ];
 
 const INTERVAL = 5000;
-const EASE = [0.2, 0.8, 0.2, 1] as const;
+const STAGGER = 0.022;
+const SPRING = { type: "spring", damping: 30, stiffness: 300 } as const;
 
-/** A line whose letters roll up into place on a 3D axis, one after another; on exit they roll away upward. */
-function RollLine({ text, offset, className, letterClass }: { text: string; offset: number; className?: string; letterClass?: string }) {
-  let n = offset;
+/*
+ * Letter cubes, after Magic UI's Text3DFlip (credit @AayushBharti): each letter is a cube that pivots
+ * around its centre. The front face shows the letter; the top face shows it again in orange.
+ * Headlines roll in and out on the X axis, staggered from the centre of each line; hovering flips
+ * every cube to its orange face and back.
+ */
+const CUBE = (deg: number) => `translateZ(-0.5lh) rotateX(${deg}deg)`;
+
+function CubeLine({ text, total, start, faceClass }: { text: string; total: number; start: number; faceClass?: string }) {
+  const center = total / 2;
+  let n = start;
   return (
-    <span className={cn("block", className)}>
-      {text.split(" ").map((word, w, words) => (
-        <span key={w} className="inline-block whitespace-nowrap">
-          {[...word].map((ch, c) => {
-            const i = n++;
-            return (
-              <motion.span
-                key={c}
-                className={cn("inline-block origin-[50%_100%] pb-[0.08em] [backface-visibility:hidden]", letterClass)}
-                variants={{
-                  hidden: { opacity: 0, rotateX: -95, y: "0.35em" },
-                  show: { opacity: 1, rotateX: 0, y: "0em", transition: { delay: i * 0.018, duration: 0.7, ease: EASE } },
-                  exit: { opacity: 0, rotateX: 95, y: "-0.35em", transition: { delay: i * 0.008, duration: 0.4, ease: [0.6, 0, 0.8, 0.2] } },
-                }}
-              >
-                {ch}
-              </motion.span>
-            );
-          })}
-          {w < words.length - 1 && " "}
-        </span>
-      ))}
+    <span className="block">
+      {text
+        .split(" ")
+        .map((word, w) => (
+          <span key={w} className="inline-flex whitespace-nowrap">
+            {[...word].map((ch, c) => {
+              const i = n++;
+              const delay = Math.abs(center - i) * STAGGER;
+              return (
+                <motion.span
+                  key={c}
+                  className="hl-cube inline-block [transform-style:preserve-3d]"
+                  variants={{
+                    hidden: { transform: CUBE(-90), opacity: 0 },
+                    show: { transform: CUBE(0), opacity: 1, transition: { ...SPRING, delay, opacity: { duration: 0.2, delay } } },
+                    exit: { transform: CUBE(90), opacity: 0, transition: { duration: 0.35, delay: delay * 0.5, ease: [0.6, 0, 0.8, 0.2] } },
+                  }}
+                >
+                  <span className={cn("relative block h-[1lh] [backface-visibility:hidden]", faceClass)} style={{ transform: "translateZ(0.5lh)" }}>
+                    {ch}
+                  </span>
+                  <span aria-hidden className="absolute left-0 top-0 block h-[1lh] text-brand [backface-visibility:hidden]" style={{ transform: "rotateX(-90deg) translateZ(0.5lh)" }}>
+                    {ch}
+                  </span>
+                </motion.span>
+              );
+            })}
+          </span>
+        ))
+        .flatMap((el, w) => (w ? [" ", el] : [el]))}
     </span>
   );
 }
@@ -52,18 +69,34 @@ export function RotatingHeadline() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const [i, setI] = useState(0);
-  const [run, setRun] = useState(0);
+  const [scope, animate] = useAnimate();
+  const flipping = useRef(false);
 
   useEffect(() => {
     if (reduced || !inView) return undefined;
-    const tick = () => {
-      if (document.visibilityState === "visible") setI((x) => (x + 1) % HEADLINES.length);
-    };
-    const id = window.setInterval(tick, INTERVAL);
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible" && !flipping.current) setI((x) => (x + 1) % HEADLINES.length);
+    }, INTERVAL);
     return () => window.clearInterval(id);
-  }, [reduced, inView, run]);
+  }, [reduced, inView]);
+
+  // Hover: flip every cube to its orange face, staggered from the centre, then snap back (as in Text3DFlip).
+  const onHover = useCallback(async () => {
+    if (reduced || flipping.current || !scope.current) return;
+    const cubes = (scope.current as HTMLElement).querySelectorAll<HTMLElement>(".hl-cube");
+    if (!cubes.length) return;
+    flipping.current = true;
+    const center = cubes.length / 2;
+    try {
+      await animate(cubes, { transform: CUBE(90) }, { ...SPRING, delay: (k: number) => Math.abs(center - k) * STAGGER });
+      await animate(cubes, { transform: CUBE(0) }, { duration: 0 });
+    } finally {
+      flipping.current = false;
+    }
+  }, [animate, reduced, scope]);
 
   const [one, two] = HEADLINES[i];
+  const total = one.replace(/ /g, "").length + two.replace(/ /g, "").length;
 
   return (
     <div ref={ref} className="flex flex-col items-center">
@@ -71,7 +104,7 @@ export function RotatingHeadline() {
         <span className="sr-only">
           {HEADLINES[0][0]} {HEADLINES[0][1]}
         </span>
-        <span aria-hidden className="grid [perspective:900px]">
+        <span aria-hidden className="grid [perspective:1000px]">
           {HEADLINES.map(([a, b]) => (
             <span key={a} className="invisible col-start-1 row-start-1 select-none">
               {[a, b].map((line) => (
@@ -79,7 +112,7 @@ export function RotatingHeadline() {
                   {line
                     .split(" ")
                     .map((word, w) => (
-                      <span key={w} className="inline-block whitespace-nowrap pb-[0.08em]">
+                      <span key={w} className="inline-flex whitespace-nowrap">
                         {word}
                       </span>
                     ))
@@ -88,45 +121,16 @@ export function RotatingHeadline() {
               ))}
             </span>
           ))}
-          <span className="col-start-1 row-start-1">
+          <span ref={scope} onMouseEnter={onHover} className="col-start-1 row-start-1 [transform-style:preserve-3d]">
             <AnimatePresence mode="wait" initial={!reduced}>
               <motion.span key={i} className="block [transform-style:preserve-3d]" initial={reduced ? false : "hidden"} animate="show" exit={reduced ? undefined : "exit"}>
-                <RollLine text={one} offset={0} className="text-white" />
-                <RollLine text={two} offset={one.length} letterClass="text-fade" />
+                <CubeLine text={one} total={total} start={0} faceClass="text-white" />
+                <CubeLine text={two} total={total} start={one.replace(/ /g, "").length} faceClass="text-fade" />
               </motion.span>
             </AnimatePresence>
           </span>
         </span>
       </h1>
-      {!reduced && (
-        <div className="mt-5 flex items-center gap-1.5" role="group" aria-label="Headlines">
-          {HEADLINES.map((h, n) => (
-            <button
-              key={h[0]}
-              type="button"
-              onClick={() => {
-                setI(n);
-                setRun((r) => r + 1);
-              }}
-              aria-label={`Show headline ${n + 1}`}
-              aria-current={n === i}
-              className="relative h-3 w-8"
-            >
-              <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/15 transition-colors hover:bg-white/30">
-                {n === i && (
-                  <motion.span
-                    key={`${i}-${run}`}
-                    className="absolute inset-0 origin-left rounded-full bg-brand"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: inView ? 1 : 0 }}
-                    transition={{ duration: INTERVAL / 1000, ease: "linear" }}
-                  />
-                )}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
