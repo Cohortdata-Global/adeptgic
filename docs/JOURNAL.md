@@ -239,3 +239,8 @@ A running log of decisions and work. Newest entry at the top.
   - Headlines roll in and out on the X axis with a spring, staggered from the centre.
   - Hovering flips every cube to its orange face and snaps back, as in the reference.
   - The progress dashes are removed.
+
+## 30 Nov 2026: QR video at adeptgic.com/video.mp4
+- `public/video.mp4` is the Physical AI promo: 40 s, 1080p H.264/AAC, 44.6 MB, with the moov atom at the front so it streams immediately. Vite copies it to dist; Netlify serves the real file before the `/* → /index.html` rewrite.
+- netlify.toml sets Content-Type video/mp4 and a 1-hour cache for it.
+- Opening the URL plays the file in the browser's own video player. Chrome (desktop and Android) autoplays; iPhone Safari shows the video and needs one tap to play.

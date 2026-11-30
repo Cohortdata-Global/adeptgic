@@ -22,3 +22,11 @@
   for = "/media/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# QR video at adeptgic.com/video.mp4 (a real file, so it is served before the SPA rewrite).
+# Short cache so a replacement video shows up within an hour.
+[[headers]]
+  for = "/video.mp4"
+  [headers.values]
+    Content-Type = "video/mp4"
+    Cache-Control = "public, max-age=3600, must-revalidate"
