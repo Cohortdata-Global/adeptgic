@@ -1,3 +1,4 @@
+import { RotatingHeadline } from "./RotatingHeadline";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -64,30 +65,6 @@ function Tag({ children, brand }: { children: React.ReactNode; brand?: boolean }
   );
 }
 
-const LINE_ONE = "The delivery team behind";
-const LINE_TWO = "enterprise AI and operations.";
-
-/** One headline line whose words rise out of a blur one after another. */
-function BlurLine({ text, start, className }: { text: string; start: number; className?: string }) {
-  const reduced = useReducedMotion();
-  return (
-    <span className="block">
-      {text.split(" ").map((word, i, all) => (
-        <motion.span
-          key={i}
-          className={cn("inline-block pb-[0.08em]", className)}
-          initial={reduced ? false : { opacity: 0, y: "35%", filter: "blur(14px)" }}
-          animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
-          transition={{ delay: start + i * 0.07, duration: 0.9, ease: EASE }}
-        >
-          {word}
-          {i < all.length - 1 && "\u00a0"}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
@@ -110,17 +87,9 @@ export function HeroSection() {
           </Link>
         </motion.div>
 
-        <h1 id="hero-title" className="mt-8 text-[clamp(2.4rem,5.4vw,5rem)] font-medium leading-[1.04] tracking-[-0.045em]">
-          <span className="sr-only">
-            {LINE_ONE} {LINE_TWO}
-          </span>
-          <span aria-hidden>
-            <BlurLine text={LINE_ONE} start={0.1} className="text-white" />
-            <BlurLine text={LINE_TWO} start={0.32} className="text-fade" />
-          </span>
-        </h1>
+        <RotatingHeadline />
 
-        <motion.p {...rise(0.7)} className="mt-7 max-w-2xl text-balance text-base leading-relaxed text-zinc-400 md:text-lg">
+        <motion.p {...rise(0.7)} className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-zinc-400 md:text-lg">
           AI and data services, Global Capability Centres in India, and managed BPO. One partner, with quality measures agreed before the first task.
         </motion.p>
 

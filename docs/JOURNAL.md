@@ -222,3 +222,16 @@ A running log of decisions and work. Newest entry at the top.
 - Grouped rows expand into a parts list, each part with its own specs and, where available, a sample. The filters are now Language, Domain and Region.
 - Not published: Drive sample links, and the Video tab's named podcast samples (real people and channels).
 - AI & Data Services menu: the "Overview" link is removed, so Physical AI is first. The panel heading still links to /ai-data-services.
+
+## 30 Nov 2026: enquiries go to info@adeptgic.com
+- The contact form now submits to Netlify Forms (form name "contact"). `src/lib/forms.ts` has sendForm and the mailto fallback. There's a hidden static copy of the form in index.html for deploy-time detection, plus a honeypot field, and the subject is "Website enquiry: <service>".
+  - States: sending, sent (thank-you), error. On error, the visitor gets a mailto link to info@adeptgic.com with their details filled in.
+- The short closing form on other pages has no contact fields, so it now opens /contact with its answers pre-filled instead of pretending to send.
+- Catalogue quotes and "Contact sales" already land on /contact pre-filled, so every enquiry goes out through this one form.
+- Setup needed in Netlify (one-time): Forms → enable form detection; then Forms → Form notifications → Email notification → info@adeptgic.com (form: contact).
+
+## 30 Nov 2026: rotating homepage headline
+- `RotatingHeadline.tsx` replaces the blur-in title. It cycles every 5 s through five two-line headlines (the original plus four new ones), with a 3D letter roll: letters rotate up on the X axis with a stagger and roll away upward on exit.
+- Progress dashes under the headline show time to the next one and can be clicked to jump. Rotation pauses offscreen, in a hidden tab, and with reduced motion (which shows the first headline only).
+- All headlines sit invisibly in one grid cell so the block keeps the tallest height and nothing below moves (checked at 1440 and 390 px). Screen readers and SEO get the first headline.
+- The grey-fade gradient is applied per letter, because background-clip text doesn't paint through transformed children.

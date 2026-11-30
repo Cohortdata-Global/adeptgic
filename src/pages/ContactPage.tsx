@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { ENQUIRY_EMAIL, mailtoFrom, sendForm, type SendState } from "@/lib/forms";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
@@ -15,11 +16,21 @@ export default function ContactPage() {
   // A quote or "Contact sales" from the data catalogue arrives as ?need=… and pre-fills the message.
   const [params] = useSearchParams();
   const prefill = params.get("need") ?? "";
-  const [sent, setSent] = useState(false);
-  const onSubmit = (e: FormEvent) => {
+  const [state, setState] = useState<SendState>("idle");
+  const [mailto, setMailto] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const sent = state === "sent";
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: send to the CRM once the new Supabase project is set up.
-    setSent(true);
+    const form = e.currentTarget;
+    const subject = `Website enquiry: ${new FormData(form).get("service") || "General"}`;
+    setState("sending");
+    const ok = await sendForm(form, "contact", subject);
+    if (ok) setState("sent");
+    else {
+      setMailto(mailtoFrom(form, subject));
+      setState("error");
+    }
   };
 
   return (
@@ -52,6 +63,11 @@ export default function ContactPage() {
         </div>
 
         <motion.form
+          ref={formRef}
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
           onSubmit={onSubmit}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -68,6 +84,12 @@ export default function ContactPage() {
             </div>
           ) : (
             <>
+              <input type="hidden" name="form-name" value="contact" />
+              <p className="hidden">
+                <label>
+                  Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-2 text-[13px] text-zinc-400">
                   Name
@@ -105,9 +127,18 @@ export default function ContactPage() {
                 Expected Start Date
                 <input type="date" name="start" className={`${field} [color-scheme:dark]`} />
               </label>
-              <button type="submit" className="mt-2 h-13 rounded-xl bg-gradient-to-b from-white to-zinc-300 py-3.5 text-[15px] font-medium text-black transition-transform hover:-translate-y-0.5">
-                Send Your Enquiry
+              <button type="submit" disabled={state === "sending"} className="mt-2 h-13 rounded-xl bg-gradient-to-b from-white to-zinc-300 py-3.5 text-[15px] font-medium text-black transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+                {state === "sending" ? "Sending…" : "Send Your Enquiry"}
               </button>
+              {state === "error" && (
+                <p role="alert" className="text-[14px] leading-relaxed text-zinc-400">
+                  We couldn’t send that just now.{" "}
+                  <a href={mailto} className="text-brand underline-offset-4 hover:underline">
+                    Email it to {ENQUIRY_EMAIL}
+                  </a>{" "}
+                  instead. Your details are already filled in.
+                </p>
+              )}
             </>
           )}
         </motion.form>

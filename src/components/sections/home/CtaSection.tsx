@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RibbonCanvas } from "@/components/motion/RibbonCanvas";
 import { DataCatalog } from "@/components/sections/catalog/DataCatalog";
@@ -6,11 +7,13 @@ import { DataCatalog } from "@/components/sections/catalog/DataCatalog";
 /** Closing call to action with the three details the team needs to scope a first engagement.
  *  With `catalog`, the dataset catalogue (with quote and contact sales) replaces the short form. */
 export function CtaSection({ catalog = false }: { catalog?: boolean }) {
-  const [sent, setSent] = useState(false);
-  const onSubmit = (e: FormEvent) => {
+  const navigate = useNavigate();
+  // The short form has no contact fields, so it hands its answers to the full contact form (which sends to info@adeptgic.com).
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: send to the CRM once the new Supabase project is set up.
-    setSent(true);
+    const f = new FormData(e.currentTarget);
+    const need = [`Priority: ${f.get("priority")}`, f.get("volume") && `Volume or team size: ${f.get("volume")}`, f.get("start") && `Target start: ${f.get("start")}`].filter(Boolean).join("\n");
+    navigate(`/contact?need=${encodeURIComponent(need + "\n\n")}`);
   };
   return (
     <section className="relative isolate overflow-hidden py-32 md:py-48" aria-labelledby="cta-title">
@@ -58,7 +61,7 @@ export function CtaSection({ catalog = false }: { catalog?: boolean }) {
             <input name="start" placeholder="e.g. January" className="bg-transparent text-[15px] outline-none placeholder:text-zinc-600" />
           </label>
           <button type="submit" className="rounded-xl bg-brand px-6 py-4 text-[15px] font-medium text-black transition-colors hover:bg-[#ff8a26]">
-            {sent ? "Thanks, we'll be in touch" : "Discuss Your Requirements"}
+            Discuss Your Requirements
           </button>
         </motion.form>
         )}
