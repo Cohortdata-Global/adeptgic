@@ -10,6 +10,25 @@ export type NavGroup = {
   feature?: { title: string; text: string; video?: string; poster: string; href?: string };
 };
 
+/** GCC pages. No longer a top-level menu item: they sit at the top of the Industries dropdown, and the footer keeps a GCC column. */
+export const GCC_GROUP: NavGroup = {
+    label: "GCC Services",
+    href: "/gcc-services",
+    summary: "Set up and scale your Global Capability Centre in India.",
+    links: [
+      { label: "Overview", href: "/gcc-services", description: "How a GCC works with us" },
+      { label: "GCC Setup & Operations", href: "/gcc-services/setup-operations", description: "Mandate, team, governance" },
+      { label: "Dedicated Offshore Teams", href: "/gcc-services/dedicated-teams", description: "People only on your work" },
+      { label: "Technology & Managed Delivery", href: "/gcc-services/managed-delivery", description: "Engineering and cloud delivery" },
+    ],
+    feature: {
+      title: "Vijayawada and Hyderabad",
+      text: "Centres in India with leadership in North America.",
+      video: "/media/company/team-office.mp4",
+      poster: "/media/company/open-office.jpg",
+    },
+  };
+
 export const NAV: NavGroup[] = [
   {
     label: "AI & Data Services",
@@ -30,23 +49,6 @@ export const NAV: NavGroup[] = [
       video: "/media/services/pa-chess.mp4",
       poster: "/media/services/pa-chess.jpg",
       href: "/ai-data-services/physical-ai",
-    },
-  },
-  {
-    label: "GCC Services",
-    href: "/gcc-services",
-    summary: "Set up and scale your Global Capability Centre in India.",
-    links: [
-      { label: "Overview", href: "/gcc-services", description: "How a GCC works with us" },
-      { label: "GCC Setup & Operations", href: "/gcc-services/setup-operations", description: "Mandate, team, governance" },
-      { label: "Dedicated Offshore Teams", href: "/gcc-services/dedicated-teams", description: "People only on your work" },
-      { label: "Technology & Managed Delivery", href: "/gcc-services/managed-delivery", description: "Engineering and cloud delivery" },
-    ],
-    feature: {
-      title: "Vijayawada and Hyderabad",
-      text: "Centres in India with leadership in North America.",
-      video: "/media/company/team-office.mp4",
-      poster: "/media/company/open-office.jpg",
     },
   },
   {
@@ -71,7 +73,12 @@ export const NAV: NavGroup[] = [
   {
     label: "Industries",
     href: "/industries",
+    summary: "Global Capability Centres, and the sectors we serve.",
     links: [
+      { label: "Global Capability Centres (GCC)", href: "/gcc-services", description: "How a GCC works with us" },
+      { label: "GCC Setup & Operations", href: "/gcc-services/setup-operations", description: "Mandate, team, governance" },
+      { label: "Dedicated Offshore Teams", href: "/gcc-services/dedicated-teams", description: "People only on your work" },
+      { label: "Technology & Managed Delivery", href: "/gcc-services/managed-delivery", description: "Engineering and cloud delivery" },
       { label: "Financial Services & Insurance", href: "/industries/financial-services" },
       { label: "Healthcare & Life Sciences", href: "/industries/healthcare" },
       { label: "Technology & SaaS", href: "/industries/technology" },
@@ -81,6 +88,13 @@ export const NAV: NavGroup[] = [
       { label: "Energy & Commodities", href: "/industries/energy" },
       { label: "IT Help Desk & Tech Support", href: "/industries/it-help-desk" },
     ],
+    feature: {
+      title: "Global Capability Centres in India",
+      text: "Vijayawada and Hyderabad, with leadership in North America.",
+      video: "/media/company/team-office.mp4",
+      poster: "/media/company/open-office.jpg",
+      href: "/gcc-services",
+    },
   },
   { label: "Case Studies", href: "/case-studies", links: [] },
   {

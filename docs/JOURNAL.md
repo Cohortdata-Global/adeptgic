@@ -244,3 +244,8 @@ A running log of decisions and work. Newest entry at the top.
 - `public/video.mp4` is the Physical AI promo: 40 s, 1080p H.264/AAC, 44.6 MB, with the moov atom at the front so it streams immediately. Vite copies it to dist; Netlify serves the real file before the `/* → /index.html` rewrite.
 - netlify.toml sets Content-Type video/mp4 and a 1-hour cache for it.
 - Opening the URL plays the file in the browser's own video player. Chrome (desktop and Android) autoplays; iPhone Safari shows the video and needs one tap to play.
+
+## 1 Dec 2026: GCC moved into the Industries menu
+- "GCC Services" is no longer a top-level menu item (desktop and mobile). Its four links (overview, Setup & Operations, Dedicated Offshore Teams, Technology & Managed Delivery) now open the Industries dropdown, ahead of the 8 industries.
+- The Industries dropdown's featured card is now "Global Capability Centres in India" (team-office clip), linking to /gcc-services.
+- The group lives on as `GCC_GROUP` in navigation.ts, so the footer keeps its GCC Services column. All GCC pages and URLs are unchanged.

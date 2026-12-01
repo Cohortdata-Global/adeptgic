@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { NAV } from "@/data/navigation";
+import { GCC_GROUP, NAV } from "@/data/navigation";
 import { OFFICES } from "@/data/offices";
 
-const COLUMNS = NAV.filter((g) => ["AI & Data Services", "GCC Services", "BPO & Managed Operations", "Company"].includes(g.label));
+const byLabel = (l: string) => NAV.find((g) => g.label === l)!;
+const COLUMNS = [byLabel("AI & Data Services"), GCC_GROUP, byLabel("BPO & Managed Operations"), byLabel("Company")];
 
 export function Footer() {
   return (
