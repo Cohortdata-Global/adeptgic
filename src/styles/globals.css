@@ -38,6 +38,8 @@
 
   body {
     @apply bg-background font-sans text-foreground;
+    /* Elements that slide in from the side must never make the page scroll sideways. clip (not hidden) keeps sticky working. */
+    overflow-x: clip;
   }
 
   ::selection {

@@ -12,7 +12,6 @@ import { HUB_EXTRAS } from "@/data/pageExtras";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { COMPANY } from "@/data/pages";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 const WHY = [
   { title: "Agreed before we start", text: "Responsibilities, escalation paths, and measures of quality are set out before delivery begins." },
@@ -22,7 +21,6 @@ const WHY = [
 
 /** About, Why Adept GIC, Locations and Careers on one page; the sub-routes scroll to their section. */
 export default function CompanyPage({ anchor }: { anchor?: "why" | "locations" | "careers" }) {
-  usePageTitle(anchor === "careers" ? "Careers" : anchor === "locations" ? "Locations" : anchor === "why" ? "Why Adept GIC" : "About Adept GIC");
   useEffect(() => {
     if (!anchor) return undefined;
     // Wait for the layout's scroll-to-top and for deferred sections to lay out.

@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { PageFaq } from "@/components/seo/PageFaq";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function SiteLayout() {
@@ -19,8 +21,10 @@ export function SiteLayout() {
         Skip to content
       </a>
       <Navbar />
+      <SeoHead />
       <main id="main">
         <Outlet />
+        <PageFaq />
       </main>
       <Footer />
     </>

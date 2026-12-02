@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import HomePage from "@/pages/HomePage";
 import { CUSTOM_PAGES, SERVICES } from "@/data/pages";
@@ -21,11 +21,13 @@ const IpaPage = lazy(() => import("@/pages/IpaPage"));
 const PhysicalAiPage = lazy(() => import("@/pages/PhysicalAiPage"));
 const CxmPage = lazy(() => import("@/pages/CxmPage"));
 const ItHelpDeskPage = lazy(() => import("@/pages/ItHelpDeskPage"));
+const DatasetPage = lazy(() => import("@/pages/DatasetPage"));
+const LegalPage = lazy(() => import("@/pages/LegalPage"));
 const ComingSoonPage = lazy(() => import("@/pages/ComingSoonPage"));
 
+/** The site's routes. Wrapped in BrowserRouter in the browser (main.tsx) and StaticRouter when prerendering (entry-server.tsx). */
 export default function App() {
   return (
-    <BrowserRouter>
       <Suspense fallback={<div className="min-h-[100svh] bg-black" />}>
         <Routes>
           <Route element={<SiteLayout />}>
@@ -43,6 +45,7 @@ export default function App() {
             {SERVICES.filter((s) => !CUSTOM_PAGES.has(s.slug)).map((s) => (
               <Route key={s.slug} path={s.slug.slice(1)} element={<ServiceDetailPage />} />
             ))}
+            <Route path="ai-data-services/datasets/:slug" element={<DatasetPage />} />
             <Route path="industries" element={<IndustriesPage />} />
             {INDUSTRIES.filter((i) => !CUSTOM_PAGES.has(i.href)).map((i) => (
               <Route key={i.href} path={i.href.slice(1)} element={<IndustryDetailPage />} />
@@ -54,10 +57,12 @@ export default function App() {
             <Route path="company/locations" element={<CompanyPage anchor="locations" />} />
             <Route path="careers" element={<CompanyPage anchor="careers" />} />
             <Route path="contact" element={<ContactPage />} />
+            {["privacy", "terms", "cookies", "accessibility"].map((p) => (
+              <Route key={p} path={p} element={<LegalPage />} />
+            ))}
             <Route path="*" element={<ComingSoonPage />} />
           </Route>
         </Routes>
       </Suspense>
-    </BrowserRouter>
   );
 }

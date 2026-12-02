@@ -1,4 +1,6 @@
 # Netlify build settings for the Vite + React site.
+# `npm run build` prerenders every page to static HTML (scripts/prerender.mjs) and writes dist/_redirects
+# with a clean-URL rewrite per page. Unknown paths get dist/404.html with a real 404 status.
 [build]
   command = "npm run build"
   publish = "dist"
@@ -6,12 +8,18 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: every path loads index.html and React Router renders the page.
-# Real files (assets, media, models) are served first, so they are unaffected.
+# One host for search engines: www redirects to the apex domain (also set adeptgic.com as the primary domain in Netlify).
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "https://www.adeptgic.com/*"
+  to = "https://adeptgic.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.adeptgic.com/*"
+  to = "https://adeptgic.com/:splat"
+  status = 301
+  force = true
 
 # Long cache for hashed build assets and media.
 [[headers]]
@@ -23,10 +31,26 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# QR video at adeptgic.com/video.mp4 (a real file, so it is served before the SPA rewrite).
-# Short cache so a replacement video shows up within an hour.
+# Share images.
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# QR video at adeptgic.com/video.mp4 (a real file). Short cache so a replacement shows up within an hour;
+# kept out of search results.
 [[headers]]
   for = "/video.mp4"
   [headers.values]
     Content-Type = "video/mp4"
     Cache-Control = "public, max-age=3600, must-revalidate"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

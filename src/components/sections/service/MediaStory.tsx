@@ -33,7 +33,7 @@ export function MediaStory({ id, eyebrow, lines, text, points, items, media, rev
             {media.video ? (
               <LoopVideo src={media.video} poster={media.image} label={media.caption ?? lines.join(" ")} className="absolute inset-0 h-full w-full object-cover" />
             ) : (
-              <img src={media.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={media.image} alt={media.caption ?? ""} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             )}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-brand/10" />
           </div>

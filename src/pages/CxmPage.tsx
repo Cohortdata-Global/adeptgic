@@ -10,10 +10,8 @@ import { MosaicSection } from "@/components/sections/service/MosaicSection";
 import { MediaStory } from "@/components/sections/service/MediaStory";
 import { ProcessRail } from "@/components/sections/service/ProcessRail";
 import { CX_MOSAIC, CX_RAIL, CX_STORY } from "@/data/servicesStories";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function CxmPage() {
-  usePageTitle("AI-enabled Customer Experience");
   return (
     <>
       <HeroShell

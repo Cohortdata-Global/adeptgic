@@ -10,10 +10,8 @@ import { MosaicSection } from "@/components/sections/service/MosaicSection";
 import { MediaStory } from "@/components/sections/service/MediaStory";
 import { ProcessRail } from "@/components/sections/service/ProcessRail";
 import { IPA_MOSAIC, IPA_RAIL, IPA_STORY } from "@/data/servicesStories";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function IpaPage() {
-  usePageTitle("Intelligent Process Automation");
   return (
     <>
       <HeroShell

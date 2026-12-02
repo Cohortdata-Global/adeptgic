@@ -23,7 +23,6 @@ loaders.push(() => import("@/components/sections/home/CtaSection"));
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = "Adept GIC | AI and data services, GCC delivery, and managed operations";
     // Download every section's code once the first screen is done, so nothing waits on the network while scrolling.
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
     const id = idle(() => loaders.forEach((l) => l()));

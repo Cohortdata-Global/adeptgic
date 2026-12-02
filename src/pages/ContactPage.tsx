@@ -7,12 +7,10 @@ import { BlurWords, Eyebrow, rise, EASE } from "@/components/sections/heroes/par
 import { RibbonCanvas } from "@/components/motion/RibbonCanvas";
 import { CONTACT } from "@/data/pages";
 import { OFFICES } from "@/data/offices";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 const field = "w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 py-3 text-[15px] text-white placeholder:text-zinc-600 outline-none transition-colors focus:border-brand/70 focus:bg-white/[0.05]";
 
 export default function ContactPage() {
-  usePageTitle("Contact");
   // A quote or "Contact sales" from the data catalogue arrives as ?need=… and pre-fills the message.
   const [params] = useSearchParams();
   const prefill = params.get("need") ?? "";

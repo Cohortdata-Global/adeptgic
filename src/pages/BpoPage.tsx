@@ -7,7 +7,6 @@ import { CtaSection } from "@/components/sections/home/CtaSection";
 import { BPO_HUB, servicesFor } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { HUB_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 // Where AI sits in our managed operations (from the copy doc: AI assists, agents review and own complex cases).
 const AI_IN_OPS = [
@@ -23,7 +22,6 @@ const AGREED = [
 ];
 
 export default function BpoPage() {
-  usePageTitle("BPO & Managed Operations");
   const items = servicesFor("bpo").map((s) => ({ href: s.slug, name: s.name, line: s.title, media: s.media, tags: s.tags }));
   return (
     <>

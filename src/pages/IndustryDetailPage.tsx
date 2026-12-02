@@ -8,14 +8,12 @@ import { INDUSTRIES } from "@/data/industries";
 import { INDUSTRY_DETAIL, SERVICES } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { INDUSTRY_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 import ComingSoonPage from "./ComingSoonPage";
 
 export default function IndustryDetailPage() {
   const { pathname } = useLocation();
   const ind = INDUSTRIES.find((i) => i.href === pathname.replace(/\/$/, ""));
   const detail = ind && INDUSTRY_DETAIL[ind.href];
-  usePageTitle(ind?.name ?? "Industries");
   if (!ind || !detail) return <ComingSoonPage />;
   const services = detail.services
     .map((h) => SERVICES.find((s) => s.slug === h))

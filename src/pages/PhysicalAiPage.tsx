@@ -14,10 +14,8 @@ import { ClipMosaic } from "@/components/sections/service/ClipMosaic";
 import { ChipCloud } from "@/components/sections/service/ChipCloud";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { INDUSTRY_TILES, PAI, PAI_INDUSTRIES, PARTNER, WHY } from "@/data/physicalAi";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function PhysicalAiPage() {
-  usePageTitle("Physical AI & Humanoid Robotics");
   return (
     <>
       <HeroShell

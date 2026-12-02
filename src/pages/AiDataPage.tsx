@@ -9,7 +9,6 @@ import { CtaSection } from "@/components/sections/home/CtaSection";
 import { AI_HUB, servicesFor } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { HUB_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 const CLASSES = [
   { label: "pedestrian", conf: 0.94 },
@@ -20,7 +19,6 @@ const CLASSES = [
 ];
 
 export default function AiDataPage() {
-  usePageTitle("AI & Data Services");
   const items = servicesFor("ai").map((s) => ({ href: s.slug, name: s.name, line: s.title, media: s.media, tags: s.tags }));
   return (
     <>

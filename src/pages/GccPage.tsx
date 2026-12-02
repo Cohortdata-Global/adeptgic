@@ -7,10 +7,8 @@ import { CtaSection } from "@/components/sections/home/CtaSection";
 import { GCC_HUB, servicesFor } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { HUB_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function GccPage() {
-  usePageTitle("GCC Services");
   const items = servicesFor("gcc").map((s) => ({ href: s.slug, name: s.name, line: s.title, media: s.media, tags: s.tags }));
   return (
     <>

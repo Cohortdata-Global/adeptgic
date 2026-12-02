@@ -7,7 +7,6 @@ import { CtaSection } from "@/components/sections/home/CtaSection";
 import { PILLAR_HREF, PILLAR_LABEL, SERVICES, servicesFor } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { SERVICE_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 import ComingSoonPage from "./ComingSoonPage";
 import { BpoPhoneSection } from "@/components/sections/home/BpoPhoneSection";
 
@@ -15,7 +14,6 @@ import { BpoPhoneSection } from "@/components/sections/home/BpoPhoneSection";
 export default function ServiceDetailPage() {
   const { pathname } = useLocation();
   const s = SERVICES.find((x) => x.slug === pathname.replace(/\/$/, ""));
-  usePageTitle(s?.name ?? "Adept GIC");
   if (!s) return <ComingSoonPage />;
   const others = servicesFor(s.pillar)
     .filter((o) => o.slug !== s.slug)

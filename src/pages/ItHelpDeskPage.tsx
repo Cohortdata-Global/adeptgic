@@ -11,10 +11,8 @@ import { MediaStory } from "@/components/sections/service/MediaStory";
 import { ProcessRail } from "@/components/sections/service/ProcessRail";
 import { IT_MOSAIC, IT_RAIL, IT_STORY, IT_TOOLS } from "@/data/servicesStories";
 import { SpotlightCard } from "@/components/sections/service/SpotlightGrid";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function ItHelpDeskPage() {
-  usePageTitle("IT Help Desk & Technical Support");
   return (
     <>
       <HeroShell

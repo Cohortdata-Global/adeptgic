@@ -6,14 +6,12 @@ import { IndexHero } from "@/components/sections/heroes/IndexHero";
 import { ClientLogosSection } from "@/components/sections/home/ClientLogosSection";
 import { CtaSection } from "@/components/sections/home/CtaSection";
 import { CASES_HUB, PILLAR_HREF, PILLAR_LABEL } from "@/data/pages";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 // Each published story will have four blocks: challenge, the work Adept owned, the verified result, and the service.
 const BLOCKS = ["The challenge", "The work Adept owned", "The verified result", "The service to explore"];
 const PILLARS = [null, "ai", "gcc", "bpo"] as const;
 
 export default function CaseStudiesPage() {
-  usePageTitle("Case Studies");
   const [f, setF] = useState(0);
   const pillar = PILLARS[f];
 

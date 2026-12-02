@@ -11,10 +11,8 @@ import { MosaicSection } from "@/components/sections/service/MosaicSection";
 import { MediaStory } from "@/components/sections/service/MediaStory";
 import { ProcessRail } from "@/components/sections/service/ProcessRail";
 import { HR_AI, HR_MOSAIC, HR_RAIL } from "@/data/servicesStories";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function HrServicesPage() {
-  usePageTitle("HR Global Services");
   return (
     <>
       <HeroShell

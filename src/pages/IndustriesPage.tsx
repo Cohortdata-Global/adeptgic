@@ -7,7 +7,6 @@ import { INDUSTRIES } from "@/data/industries";
 import { INDUSTRIES_HUB, INDUSTRY_DETAIL } from "@/data/pages";
 import { PageExtras } from "@/components/sections/service/PageExtras";
 import { HUB_EXTRAS } from "@/data/pageExtras";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 // Tiles for the tilted wall: industry photos mixed with live clips.
 const TILES = [
@@ -20,7 +19,6 @@ const TILES = [
 ];
 
 export default function IndustriesPage() {
-  usePageTitle("Industries");
   const items = INDUSTRIES.map((i) => ({ href: i.href, name: i.name, line: INDUSTRY_DETAIL[i.href]?.focus.join(", ") ?? i.line, media: { poster: i.image }, tags: [i.tag] }));
   return (
     <>

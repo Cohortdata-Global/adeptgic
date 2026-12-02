@@ -1,37 +1,14 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Mail, Pause, Play, Plus, Search, Tag, X } from "lucide-react";
 import { CATEGORIES, DATASETS, samplesOf, type CategoryId, type Dataset } from "@/data/datasets";
 import { cn } from "@/lib/utils";
+import { datasetPath } from "@/seo/meta";
+import { needFor, useSample } from "./quote";
 
 type Tab = "all" | CategoryId;
 const unique = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
-const needFor = (items: Dataset[]) =>
-  `I'd like a quote for these datasets:\n${items.map((d) => `• ${d.name} (${d.id}) — ${d.qty}`).join("\n")}\n\nIntended use / model:\nLicence type and timeline:`;
-
-/** One shared audio element for every sample button, so only one clip plays at a time. */
-function useSample() {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState<string | null>(null);
-  const toggle = (id: string, src: string) => {
-    if (!audio.current) {
-      audio.current = new Audio();
-      audio.current.onended = () => setPlaying(null);
-    }
-    const a = audio.current;
-    if (playing === id) {
-      a.pause();
-      setPlaying(null);
-      return;
-    }
-    a.src = src;
-    a.currentTime = 0;
-    a.play().then(() => setPlaying(id)).catch(() => setPlaying(null));
-  };
-  return { playing, toggle };
-}
-
 /**
  * Dataset catalogue: numbered category tabs, search and filters, and rows that expand into a spec sheet
  * with "Add to quote" and "Contact sales". The quote collects datasets and hands them to the contact form.
@@ -205,14 +182,19 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
                       {inQuote ? <Check className="size-3.5" strokeWidth={3} /> : <Tag className="size-3.5" />}
                     </button>
                   </span>
-                  <button type="button" onClick={() => setOpen(isOpen ? null : d.id)} className="text-left">
+                  <div className="min-w-0">
+                  <button type="button" onClick={() => setOpen(isOpen ? null : d.id)} className="block text-left">
                     <span className="flex flex-wrap items-center gap-2 text-[16px] font-medium leading-snug tracking-[-0.01em]">
                       {d.name}
                       {samplesOf(d).length > 0 && <span className="rounded-full border border-brand/40 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.08em] text-brand">Sample</span>}
                       {d.parts && d.parts.length > 1 && <span className="rounded-full border border-white/12 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.08em] text-zinc-400">{d.parts.length} {(d.partLabel ?? "parts").toLowerCase()}</span>}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11.5px] text-zinc-500">{d.id}</span>
                   </button>
+                  <Link to={datasetPath(d)} className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-zinc-500 underline-offset-4 transition-colors hover:text-brand hover:underline">
+                    {d.id} <span aria-hidden>↗</span>
+                    <span className="sr-only">{d.name} dataset details</span>
+                  </Link>
+                  </div>
                   <span className="col-start-2 text-[14px] text-zinc-300 md:col-start-auto">{catName}</span>
                   <span className="col-start-2 flex flex-wrap gap-1.5 md:col-start-auto">
                     {d.domains.map((x) => (
@@ -284,6 +266,9 @@ export function DataCatalog({ compact = false }: { compact?: boolean }) {
                           <button type="button" onClick={() => contactFor([d])} className="flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-[14px] text-zinc-200 transition-colors hover:border-white/40">
                             <Mail className="size-4" /> Contact sales
                           </button>
+                          <Link to={datasetPath(d)} className="flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] text-zinc-400 transition-colors hover:text-white">
+                            Full dataset page →
+                          </Link>
                         </div>
                       </div>
                     </motion.div>

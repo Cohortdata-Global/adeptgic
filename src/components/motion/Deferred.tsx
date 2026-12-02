@@ -13,6 +13,9 @@ type Props = {
  * Mounts a section only when it comes near the viewport.
  * Until then nothing runs: no JS chunk, no timers, no animations, no video requests.
  * Once mounted, `content-visibility: auto` lets the browser skip painting it while it is off screen.
+ *
+ * When prerendering (SSR) the section is rendered in full, so crawlers get its text. In the browser it starts
+ * unmounted again; the inner Suspense boundary keeps that difference local to this section during hydration.
  */
 export function Deferred({ children, minHeight, id, margin = "1600px 0px" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +41,7 @@ export function Deferred({ children, minHeight, id, margin = "1600px 0px" }: Pro
       className="scroll-mt-24 [content-visibility:auto]"
       style={{ minHeight: show ? undefined : minHeight, containIntrinsicSize: `auto ${minHeight}px` }}
     >
-      {show && <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense>}
+      <Suspense fallback={<div style={{ minHeight }} />}>{show || import.meta.env.SSR ? children : null}</Suspense>
     </div>
   );
 }

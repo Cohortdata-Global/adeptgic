@@ -249,3 +249,32 @@ A running log of decisions and work. Newest entry at the top.
 - "GCC Services" is no longer a top-level menu item (desktop and mobile). Its four links (overview, Setup & Operations, Dedicated Offshore Teams, Technology & Managed Delivery) now open the Industries dropdown, ahead of the 8 industries.
 - The Industries dropdown's featured card is now "Global Capability Centres in India" (team-office clip), linking to /gcc-services.
 - The group lives on as `GCC_GROUP` in navigation.ts, so the footer keeps its GCC Services column. All GCC pages and URLs are unchanged.
+
+## 2 Dec 2026: SEO phases 1–3 (prerendering, per-page meta, structured data, dataset pages)
+Plan and audit: "Adept GIC Website SEO Audit & Plan" (Claude Doc).
+
+**Phase 1: technical**
+- Every page is prerendered to static HTML at build time. `npm run build` now runs: client build → SSR build of `src/entry-server.tsx` (React `renderToPipeableStream` + StaticRouter, waits for every lazy chunk) → `scripts/prerender.mjs`.
+- The script writes `dist/<route>.html` per page, `dist/404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` and `_redirects` (one clean-URL rewrite per page, plus old-URL 301s). Netlify serves 404.html with a real 404 status for unknown paths, so there are no more soft 404s.
+- The browser hydrates the prerendered HTML (`hydrateRoot` in main.tsx). Homepage sections that mount on scroll (`Deferred`) are rendered in full on the server so crawlers get their text; in the browser they still mount on scroll, and their own Suspense boundary keeps that difference local.
+- Per-page SEO lives in `src/seo/meta.ts`: title, description, keywords, canonical, robots, Open Graph and Twitter tags, and JSON-LD. `components/seo/SeoHead.tsx` updates `<head>` on client-side navigation; it loads the SEO data only after the first navigation.
+- The duplicate company URLs (/company/about, /why-adept-gic, /locations, /careers) canonicalise to /company and stay out of the sitemap.
+- netlify.toml: the `/* → /index.html` catch-all is gone (it caused the soft 404s). www now 301s to the apex. `/video.mp4` carries `X-Robots-Tag: noindex`.
+- robots.txt allows every crawler, including the named AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot and others). It blocks `/contact?` query variants and `/video.mp4`.
+- Share images are in `public/og/` (default, physical-ai, ai-data, datasets, gcc, bpo, industries; 1200×630 JPEG).
+- `usePageTitle` is removed; titles come from meta.ts.
+- `body { overflow-x: clip }` stops slide-in elements (MediaStory) from making pages scroll sideways.
+
+**Phase 2: on-page and structured data**
+- Each page targets one keyword in its title and description. The keyword map is in meta.ts, and titles stay at 60 characters or fewer including " | Adept GIC".
+- JSON-LD on every page: Organization (four offices, contact points), plus WebPage (or AboutPage / ContactPage) and BreadcrumbList. The homepage adds WebSite, the 19 service pages add Service, and /ai-data-services adds DataCatalog.
+- FAQ blocks are visible on 12 service pages, with FAQPage schema. Answers restate each page's own copy. The data is in `src/seo/faq.ts` and the block is rendered by `components/seo/PageFaq.tsx` with `<details>`, so answers are in the HTML.
+- `/llms.txt` summarises the site, services and all datasets for AI assistants.
+- Every image in the prerendered HTML has an alt attribute. MediaStory images now use their caption as alt text.
+
+**Phase 3: content**
+- 40 dataset pages at `/ai-data-services/datasets/<slug>` (`pages/DatasetPage.tsx`). Each has key facts, a spec sheet, collections with sample players, quote and contact actions, a link to the matching custom-data service, related datasets, and Dataset schema (eligible for Google Dataset Search). Catalogue rows link to them.
+- Interim privacy, terms, cookies and accessibility notices at /privacy, /terms, /cookies and /accessibility (noindex), so the footer links no longer 404. They state only what the site does today; the full policies still need writing and review.
+- The 404 page is redesigned with links back into the three service areas.
+
+**Still needed from the team:** official LinkedIn, Clutch and Crunchbase URLs (`SITE.sameAs` in meta.ts), the old site's URL list for 301s (`moved` in scripts/prerender.mjs), Search Console, Bing Webmaster and GA4 verification, real case studies, and full legal policies.

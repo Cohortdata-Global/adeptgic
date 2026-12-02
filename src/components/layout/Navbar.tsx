@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useLayoutEffect as useClientLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -6,6 +6,9 @@ import { CTA, NAV, type NavGroup } from "@/data/navigation";
 import { LoopVideo } from "@/components/motion/LoopVideo";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { cn } from "@/lib/utils";
+
+// Layout effects only run in the browser; when prerendering, fall back to useEffect (a no-op on the server).
+const useLayoutEffect = typeof window === "undefined" ? useEffect : useClientLayoutEffect;
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
